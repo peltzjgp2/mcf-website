@@ -85,7 +85,9 @@ assets/          Logos, favicon, social-share image, team photos
 
 ---
 
-## Before going live
-Once the site has its final web address, the link-preview image tags (`og:image` in each page's `<head>`) should be changed to the full address, e.g. `https://yourname.github.io/mcf-website/assets/og-image.jpg`. Instagram, iMessage and LinkedIn need the full address to show the preview image.
+## Live site
+<https://peltzjgp2.github.io/mcf-website/>
+
+If the site ever moves to a new address (for example the club's organization or a custom domain), update the link-preview image tags (`og:image` in each page's `<head>`) to the new full address. Instagram, iMessage and LinkedIn need the full address to show the preview image.
 
 Michigan Compounding Fund is a student organization at the University of Michigan. Nothing on this site is investment advice.
