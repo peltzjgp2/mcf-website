@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Michigan Compounding Fund · Long-term investing at the University of Michigan</title>
+  <meta name="description" content="Michigan Compounding Fund (MCF) is a long-term investing club at the University of Michigan focused on fundamental research and 5–20 year business analysis. Founding semester Winter 2027.">
+  <meta name="theme-color" content="#0a1238">
+
+  <!-- Social sharing (Instagram, iMessage, LinkedIn). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Michigan Compounding Fund">
+  <meta property="og:title" content="Michigan Compounding Fund">
+  <meta property="og:description" content="A long-term investing club at the University of Michigan. Founding semester Winter 2027.">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Michigan Compounding Fund logo with a rising compounding curve">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+
+  <script>
+    /* Decide before first paint whether to play the opening sequence (once per visit). */
+    (function () {
+      var d = document.documentElement; d.classList.add("js");
+      try { if (!sessionStorage.getItem("mcf-intro-seen")) d.classList.add("intro-pending"); } catch (e) {}
+      /* Safety net: never leave the intro screen stuck if a script fails to load. */
+      setTimeout(function () { if (!d.classList.contains("intro-run")) d.classList.remove("intro-pending"); d.classList.add("hero-in"); }, 4000);
+    })();
+  </script>
+  <script src="content.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/intro.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ OPENING SEQUENCE (plays once per visit) ============ -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <svg class="curve-svg" preserveAspectRatio="none"><path d=""></path><circle r="3.5"></circle></svg>
+    <div class="intro__mark">
+      <img class="intro__logo" src="assets/mcf-logo-on-dark.png" width="720" height="424" alt="">
+      <div class="intro__name"><span>Michigan Compounding Fund</span></div>
+    </div>
+    <span class="intro__skip label"><span class="mouse">Click or press any key to skip</span><span class="touch">Tap to skip</span></span>
+  </div>
+
+  <header data-site-header class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <!-- OPTIONAL HERO PHOTO: set "heroPhoto" in content.js (e.g. "assets/hero.jpg").
+           Until then the hero uses the dark background and the curve below. -->
+      <div class="hero__photo" data-hero-photo hidden></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <svg class="curve-svg" data-curve="hero" preserveAspectRatio="none" aria-hidden="true"><path d=""></path><circle r="3"></circle></svg>
+
+      <div class="wrap hero__inner">
+        <p class="hero__eyebrow label" data-hero style="--i:0">
+          <span>Michigan Compounding Fund</span><span class="dot">/</span><span>Founding semester Winter 2027</span>
+        </p>
+        <h1 class="display" id="hero-title">
+          <span class="line" data-hero style="--i:1">Long-Term Investing.</span>
+          <span class="line" data-hero style="--i:2">Fundamental Research.</span>
+          <span class="line" data-hero style="--i:3">Compounding <em>Value.</em></span>
+        </h1>
+        <div class="hero__foot">
+          <p class="hero__sub" data-hero style="--i:4">A long-term investing club at the University of Michigan.</p>
+          <div class="hero__ctas" data-hero style="--i:5">
+            <a class="btn btn--gold" href="join.html">Join the founding semester <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--line" href="approach.html">Our approach</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 01 · ABOUT ============ -->
+    <section class="section" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <span class="label num">01</span><span class="label">About MCF</span><span class="label">Launching Winter 2027</span>
+        </div>
+        <div class="grid">
+          <h2 class="h2 about__statement" id="about-title" data-reveal>A new long-term investing club, launching Winter&nbsp;2027.</h2>
+          <div class="about__body prose" data-reveal style="--i:1">
+            <p>MCF is built around fundamental investing and business analysis on a 5 to 20 year horizon.</p>
+            <p>We study companies the way long-term owners do, with an emphasis on business quality, sustainable growth, and valuation.</p>
+          </div>
+        </div>
+        <div class="stats" data-render="stats" aria-label="Founding facts"></div>
+      </div>
+    </section>
+
+    <!-- ============ 02 · PHILOSOPHY ============ -->
+    <section class="section on-ink" aria-labelledby="phil-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <span class="label num">02</span><span class="label">Philosophy</span><span class="label">Three pillars</span>
+        </div>
+        <div class="two-col" style="margin-bottom: clamp(3rem, 2rem + 3vw, 5rem)">
+          <h2 class="h2 lead-col" id="phil-title" data-reveal>Three pillars guide every pitch. Quality comes first.</h2>
+        </div>
+        <ol class="pillars" role="list">
+          <li class="pillar pillar--first" data-reveal>
+            <span class="pillar__num label">01</span>
+            <div class="pillar__title"><h3 class="h2">Quality</h3><span class="tag label">Most important</span></div>
+            <p class="pillar__text">Strong moats, consistent free cash flow, and management that allocates capital with discipline.</p>
+          </li>
+          <li class="pillar" data-reveal>
+            <span class="pillar__num label">02</span>
+            <div class="pillar__title"><h3 class="h2">Growth</h3></div>
+            <p class="pillar__text">How much runway is ahead, not how fast it grew before: new markets, share gains, and reinvesting cash at high returns.</p>
+          </li>
+          <li class="pillar" data-reveal>
+            <span class="pillar__num label">03</span>
+            <div class="pillar__title"><h3 class="h2">Valuation</h3></div>
+            <p class="pillar__text">A great business at a reasonable price beats a mediocre business that is merely cheap. Even great companies are poor investments when too much growth is priced in.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 03 · HOW IT WORKS ============ -->
+    <section class="section" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <span class="label num">03</span><span class="label">How it works</span><span class="label">Research + Education</span>
+        </div>
+        <div class="two-col" style="margin-bottom: clamp(3rem, 2rem + 3vw, 5rem)">
+          <h2 class="h2 lead-col" id="how-title" data-reveal>Two halves of one club.</h2>
+        </div>
+        <div class="split">
+          <div class="split__col" data-reveal>
+            <span class="label">A · Research</span>
+            <h3 class="h3">Sector teams research real companies and pitch them to the club.</h3>
+            <p>Analysts join one of five sector teams, build projections and valuations, write a pitch book, and defend the thesis. Analysts vote on additions to our model portfolio.</p>
+            <a class="text-link" href="approach.html">Our research process →</a>
+          </div>
+          <div class="split__col" data-reveal style="--i:1">
+            <span class="label">B · Education</span>
+            <h3 class="h3">Four disciplines, taught by upperclassmen and industry professionals.</h3>
+            <p>Finance &amp; accounting, strategy &amp; consulting, entrepreneurship, and investor relations, plus guest speakers, mentorship, and recruiting prep.</p>
+            <a class="text-link" href="education.html">What we teach →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 · TIMELINE ============ -->
+    <section class="section" aria-labelledby="time-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <span class="label num">04</span><span class="label">Founding semester</span><span class="label" data-render="timelineTitle">Winter 2027</span>
+        </div>
+        <div class="two-col" style="margin-bottom: clamp(3rem, 2rem + 3vw, 5rem)">
+          <h2 class="h2 lead-col" id="time-title" data-reveal>The first semester, month by month.</h2>
+        </div>
+        <ol class="timeline" role="list" data-render="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section cta" aria-labelledby="cta-title">
+      <svg class="curve-svg" data-curve="cta" preserveAspectRatio="none" aria-hidden="true"><path d=""></path></svg>
+      <div class="wrap cta__inner">
+        <div class="grid">
+          <h2 class="h1" id="cta-title" data-reveal>Join our founding semester.</h2>
+          <div class="cta__side" data-reveal style="--i:1">
+            <p>Open to students from every school and major at Michigan. No investing or finance experience required.</p>
+            <a class="btn btn--gold btn--xl" data-link="interestForm" href="https://forms.gle/9WQ3ye1uK8aGEkHG8" target="_blank" rel="noopener">Interest form <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="text-link label" href="join.html">What members get</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer data-site-footer class="site-footer"></footer>
+</body>
+</html>

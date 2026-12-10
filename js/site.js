@@ -1,0 +1,289 @@
+/* =====================================================================
+   Michigan Compounding Fund · shared site behaviour
+   - Builds the header, mobile menu and footer on every page
+   - Fills in content from content.js (board, sectors, timeline, links)
+   - Draws the compounding curve, condenses the nav, reveals on scroll
+   You should not need to edit this file to change text or links.
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  var C = window.MCF || {};
+  var L = C.links || {};
+  var doc = document.documentElement;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var NAV = [
+    { href: "index.html",     key: "home",      label: "Home" },
+    { href: "approach.html",  key: "approach",  label: "Approach" },
+    { href: "education.html", key: "education", label: "Education" },
+    { href: "team.html",      key: "team",      label: "Team" },
+    { href: "join.html",      key: "join",      label: "Join" }
+  ];
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  /* ---------- Header + mobile menu ---------- */
+  function buildHeader() {
+    var mount = document.querySelector("[data-site-header]");
+    if (!mount) return;
+    var page = document.body.getAttribute("data-page");
+    var links = NAV.filter(function (n) { return n.key !== "join"; }).map(function (n) {
+      return '<a class="nav-link" href="' + n.href + '"' + (n.key === page ? ' aria-current="page"' : "") + ">" + n.label + "</a>";
+    }).join("");
+    var mm = NAV.map(function (n, i) {
+      return '<li><a href="' + n.href + '"' + (n.key === page ? ' aria-current="page"' : "") + '><span class="label">' + pad2(i + 1) + "</span>" + n.label + "</a></li>";
+    }).join("");
+
+    mount.className = "site-header";
+    mount.innerHTML =
+      '<div class="wrap">' +
+        '<a class="brand" href="index.html" aria-label="Michigan Compounding Fund, home">' +
+          '<img src="assets/mcf-logo-on-dark.png" width="720" height="424" alt="MCF">' +
+        "</a>" +
+        '<nav class="nav" aria-label="Main">' + links +
+          '<a class="btn btn--gold" href="join.html"' + (page === "join" ? ' aria-current="page"' : "") + ">Join</a>" +
+        "</nav>" +
+        '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">' +
+          '<span class="mt-text">Menu</span><span class="bars" aria-hidden="true"></span>' +
+        "</button>" +
+      "</div>";
+
+    var menu = document.createElement("div");
+    menu.className = "mobile-menu";
+    menu.id = "mobile-menu";
+    menu.setAttribute("aria-label", "Site menu");
+    menu.innerHTML =
+      '<nav aria-label="Mobile"><ol>' + mm + "</ol></nav>" +
+      '<a class="btn btn--gold btn--xl" href="' + esc(L.interestForm) + '" target="_blank" rel="noopener">Interest form <span class="arrow" aria-hidden="true">→</span></a>' +
+      '<div class="mm-foot label">' +
+        '<a href="mailto:' + esc(L.email) + '">' + esc(L.email) + "</a>" +
+        '<a href="' + esc(L.instagram) + '" target="_blank" rel="noopener">Instagram ' + esc(L.instagramHandle) + "</a>" +
+      "</div>";
+    mount.insertAdjacentElement("afterend", menu);
+
+    var btn = mount.querySelector(".menu-toggle");
+    var txt = btn.querySelector(".mt-text");
+    function setOpen(open) {
+      document.body.classList.toggle("menu-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      txt.textContent = open ? "Close" : "Menu";
+      if (open) { var f = menu.querySelector("a"); if (f) f.focus({ preventScroll: true }); }
+    }
+    btn.addEventListener("click", function () { setOpen(!document.body.classList.contains("menu-open")); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setOpen(false); btn.focus(); }
+    });
+    menu.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+    window.addEventListener("resize", function () { if (window.innerWidth > 900) setOpen(false); });
+
+    // Condense on scroll
+    var ticking = false;
+    function onScroll() {
+      mount.classList.toggle("is-condensed", window.scrollY > 40);
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- Footer ---------- */
+  function buildFooter() {
+    var mount = document.querySelector("[data-site-footer]");
+    if (!mount) return;
+    var year = new Date().getFullYear();
+    mount.className = "site-footer";
+    mount.innerHTML =
+      '<div class="wrap">' +
+        '<div class="footer__top">' +
+          '<div class="footer__brand">' +
+            '<img src="assets/mcf-logo-on-dark.png" width="720" height="424" alt="Michigan Compounding Fund logo" loading="lazy">' +
+            "<p>A long-term investing club at the University of Michigan.</p>" +
+          "</div>" +
+          '<div class="footer__col"><span class="label">Site</span><ul>' +
+            NAV.map(function (n) { return '<li><a href="' + n.href + '">' + n.label + "</a></li>"; }).join("") +
+          "</ul></div>" +
+          '<div class="footer__col footer__col--contact"><span class="label">Contact</span><ul>' +
+            '<li><a href="mailto:' + esc(L.email) + '">' + esc(L.email) + "</a></li>" +
+            '<li><a href="' + esc(L.instagram) + '" target="_blank" rel="noopener">Instagram · ' + esc(L.instagramHandle) + "</a></li>" +
+            '<li><a href="' + esc(L.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a></li>' +
+            '<li><a href="' + esc(L.interestForm) + '" target="_blank" rel="noopener">Interest form</a></li>' +
+          "</ul></div>" +
+        "</div>" +
+        '<div class="footer__bottom">' +
+          "<p>Michigan Compounding Fund is a student organization at the University of Michigan. Nothing on this site is investment advice.</p>" +
+          '<span class="label">© ' + year + " MCF</span>" +
+        "</div>" +
+      "</div>";
+  }
+
+  /* ---------- Content rendering from content.js ---------- */
+  function initials(name) {
+    return String(name || "").trim().split(/\s+/).map(function (p) { return p.charAt(0); }).slice(0, 2).join("").toUpperCase();
+  }
+
+  var renderers = {
+    stats: function (el) {
+      el.innerHTML = (C.stats || []).map(function (s, i) {
+        return '<div class="stat" data-reveal style="--i:' + i + '">' +
+          '<span class="stat__idx label">' + pad2(i + 1) + "</span>" +
+          '<div class="stat__value">' + esc(s.value) + "</div>" +
+          '<div class="stat__label label">' + esc(s.label) + "</div></div>";
+      }).join("");
+    },
+    timeline: function (el) {
+      el.innerHTML = (C.timeline || []).map(function (t, i) {
+        return '<li data-reveal style="--i:' + i + '"><div class="t-month label">' + esc(t.month) + "</div>" +
+          '<div class="t-label">' + esc(t.label) + "</div></li>";
+      }).join("");
+    },
+    timelineTitle: function (el) { el.textContent = C.timelineTitle || ""; },
+    sectors: function (el) {
+      el.innerHTML = (C.sectors || []).map(function (s, i) {
+        return '<li class="sector" data-reveal style="--i:' + i + '">' +
+          '<span class="sector__num label">' + pad2(i + 1) + "</span>" +
+          '<span class="sector__name">' + esc(s.name) + "</span>" +
+          '<span class="sector__head label">' + (s.head ? "Sector head · " + esc(s.head) : "") + "</span></li>";
+      }).join("");
+    },
+    board: function (el) {
+      el.innerHTML = (C.board || []).map(function (m, i) {
+        var frame = m.photo
+          ? '<img src="' + esc(m.photo) + '" alt="Portrait of ' + esc(m.name) + '" loading="lazy" width="800" height="1000">'
+          : '<div class="member__initials" aria-hidden="true"><span>' + esc(initials(m.name)) + "</span></div>";
+        var link = m.linkedin
+          ? '<a class="member__link text-link" href="' + esc(m.linkedin) + '" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> profile of ' + esc(m.name) + "</span> ↗</a>"
+          : "";
+        return '<li class="member" data-reveal style="--i:' + (i % 4) + '">' +
+          '<div class="member__frame">' + (m.photo ? "" : '<span class="member__tag label">' + pad2(i + 1) + "</span>") + frame + "</div>" +
+          '<h3 class="member__name">' + esc(m.name) + "</h3>" +
+          '<p class="member__title label">' + esc(m.title || "Founding Board Member") + "</p>" + link + "</li>";
+      }).join("");
+    }
+  };
+
+  function renderContent() {
+    document.querySelectorAll("[data-render]").forEach(function (el) {
+      var fn = renderers[el.getAttribute("data-render")];
+      if (fn) fn(el);
+    });
+    // Any element with data-link="interestForm" etc. gets that URL
+    document.querySelectorAll("[data-link]").forEach(function (el) {
+      var key = el.getAttribute("data-link");
+      var v = L[key];
+      if (!v) return;
+      if (key === "email") { el.href = "mailto:" + v; if (el.hasAttribute("data-fill")) el.textContent = v; }
+      else el.href = v;
+    });
+    // Optional hero photo
+    var photoMount = document.querySelector("[data-hero-photo]");
+    if (photoMount && C.heroPhoto) {
+      photoMount.innerHTML = '<img src="' + esc(C.heroPhoto) + '" alt="" fetchpriority="high">';
+      photoMount.hidden = false;
+    }
+  }
+
+  /* ---------- Compounding curve ---------- */
+  // Builds an exponential path from (x0,y0) to (x1,y1). k controls how late it turns up.
+  function expPath(x0, y0, x1, y1, k) {
+    var d = "", N = 90, den = Math.exp(k) - 1;
+    for (var i = 0; i <= N; i++) {
+      var t = i / N;
+      var f = (Math.exp(k * t) - 1) / den;
+      var x = x0 + (x1 - x0) * t;
+      var y = y0 + (y1 - y0) * f;
+      d += (i ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+    }
+    return d;
+  }
+  window.MCFCurve = expPath;
+
+  var PRESETS = {
+    hero: function (w, h) {
+      var narrow = w < 760;
+      return narrow
+        ? [-10, h * 0.62, w * 1.04, h * 0.06, 4.2]
+        : [-10, h * 0.80, w * 0.97, h * 0.10, 4.6];
+    },
+    band: function (w, h) { return [w * 0.18, h * 0.98, w * 1.02, h * 0.08, 4.4]; },
+    cta: function (w, h) { return [w * 0.05, h * 1.02, w * 1.0, h * 0.04, 4.8]; }
+  };
+
+  function drawCurves() {
+    document.querySelectorAll("svg[data-curve]").forEach(function (svg) {
+      var preset = PRESETS[svg.getAttribute("data-curve")];
+      if (!preset) return;
+      var r = svg.getBoundingClientRect();
+      var w = Math.max(1, r.width), h = Math.max(1, r.height);
+      var p = preset(w, h);
+      svg.setAttribute("viewBox", "0 0 " + w.toFixed(0) + " " + h.toFixed(0));
+      var path = svg.querySelector("path");
+      if (!path) { path = document.createElementNS("http://www.w3.org/2000/svg", "path"); svg.appendChild(path); }
+      path.setAttribute("d", expPath(p[0], p[1], p[2], p[3], p[4]));
+      path.setAttribute("pathLength", "1");
+      var dot = svg.querySelector("circle");
+      if (dot) { dot.setAttribute("cx", p[2]); dot.setAttribute("cy", p[3]); }
+    });
+  }
+
+  function animateCurve(svg, delay) {
+    if (!svg || reduceMotion || !svg.animate) return;
+    var path = svg.querySelector("path");
+    if (!path) return;
+    path.style.strokeDasharray = "1";
+    path.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+      { duration: 1900, delay: delay || 0, easing: "cubic-bezier(.55,.08,.3,1)", fill: "backwards" });
+    var dot = svg.querySelector("circle");
+    if (dot) dot.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: (delay || 0) + 1800, fill: "backwards" });
+  }
+
+  /* ---------- Scroll reveals ---------- */
+  function initReveals() {
+    var els = document.querySelectorAll("[data-reveal]");
+    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("is-in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  /* ---------- Hero entrance ---------- */
+  function heroIn(fromIntro) {
+    doc.classList.add("hero-in");
+    var heroSvg = document.querySelector(".hero svg[data-curve], .page-head svg[data-curve]");
+    if (!fromIntro) animateCurve(heroSvg, 150);
+  }
+
+  /* ---------- Boot ---------- */
+  function boot() {
+    buildHeader();
+    buildFooter();
+    renderContent();
+    drawCurves();
+    initReveals();
+
+    var resizeT;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeT);
+      resizeT = setTimeout(drawCurves, 120);
+    });
+
+    if (doc.classList.contains("intro-pending")) {
+      document.addEventListener("mcf:intro-done", function () { heroIn(true); }, { once: true });
+    } else {
+      requestAnimationFrame(function () { requestAnimationFrame(function () { heroIn(false); }); });
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
