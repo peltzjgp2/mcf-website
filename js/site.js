@@ -60,7 +60,7 @@
     menu.setAttribute("aria-label", "Site menu");
     menu.innerHTML =
       '<nav aria-label="Mobile"><ol>' + mm + "</ol></nav>" +
-      '<a class="btn btn--gold btn--xl" href="' + esc(L.interestForm) + '" target="_blank" rel="noopener">Interest form <span class="arrow" aria-hidden="true">→</span></a>' +
+      '<a class="btn btn--gold btn--xl" href="join.html#apply">Interest form <span class="arrow" aria-hidden="true">→</span></a>' +
       '<div class="mm-foot label">' +
         '<a href="mailto:' + esc(L.email) + '">' + esc(L.email) + "</a>" +
         '<a href="' + esc(L.instagram) + '" target="_blank" rel="noopener">Instagram ' + esc(L.instagramHandle) + "</a>" +
@@ -114,7 +114,7 @@
             '<li><a href="mailto:' + esc(L.email) + '">' + esc(L.email) + "</a></li>" +
             '<li><a href="' + esc(L.instagram) + '" target="_blank" rel="noopener">Instagram · ' + esc(L.instagramHandle) + "</a></li>" +
             '<li><a href="' + esc(L.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a></li>' +
-            '<li><a href="' + esc(L.interestForm) + '" target="_blank" rel="noopener">Interest form</a></li>' +
+            '<li><a href="join.html#apply">Interest form</a></li>' +
           "</ul></div>" +
         "</div>" +
         '<div class="footer__bottom">' +
@@ -155,16 +155,46 @@
     },
     board: function (el) {
       el.innerHTML = (C.board || []).map(function (m, i) {
-        var frame = m.photo
-          ? '<img src="' + esc(m.photo) + '" alt="Portrait of ' + esc(m.name) + '" loading="lazy" width="800" height="1000">'
-          : '<div class="member__initials" aria-hidden="true"><span>' + esc(initials(m.name)) + "</span></div>";
+        var hasName = m.name && String(m.name).trim();
+        var frame;
+        if (m.photo) frame = '<img src="' + esc(m.photo) + '" alt="Portrait of ' + esc(m.name) + '" loading="lazy" width="800" height="1000">';
+        else if (hasName) frame = '<div class="member__initials" aria-hidden="true"><span>' + esc(initials(m.name)) + "</span></div>";
+        else frame = '<div class="member__initials member__initials--tba" aria-hidden="true"><img src="assets/mcf-logo-on-dark.png" alt="" width="720" height="424"></div>';
         var link = m.linkedin
           ? '<a class="member__link text-link" href="' + esc(m.linkedin) + '" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> profile of ' + esc(m.name) + "</span> ↗</a>"
           : "";
-        return '<li class="member" data-reveal style="--i:' + (i % 4) + '">' +
+        return '<li class="member' + (hasName ? "" : " member--tba") + '" data-reveal style="--i:' + (i % 4) + '">' +
           '<div class="member__frame">' + (m.photo ? "" : '<span class="member__tag label">' + pad2(i + 1) + "</span>") + frame + "</div>" +
-          '<h3 class="member__name">' + esc(m.name) + "</h3>" +
+          '<h3 class="member__name">' + (hasName ? esc(m.name) : "To be announced") + "</h3>" +
           '<p class="member__title label">' + esc(m.title || "Founding Board Member") + "</p>" + link + "</li>";
+      }).join("");
+    },
+    // Approach + Team: sector teams feeding the model portfolio
+    structure: function (el) {
+      var s = C.sectors || [];
+      el.innerHTML =
+        '<div class="org__top" data-reveal><span class="label">Founding Board</span></div>' +
+        '<div class="org__stem" aria-hidden="true"></div>' +
+        '<ol class="org__row" role="list" style="--n:' + s.length + '">' + s.map(function (x, i) {
+          return '<li class="org__col" data-reveal style="--i:' + i + '">' +
+            '<span class="org__num label">' + pad2(i + 1) + "</span>" +
+            '<span class="org__name">' + esc(x.name) + "</span>" +
+            '<span class="org__role label">' + (x.head ? "Head · " + esc(x.head) : "Sector head") + "</span>" +
+            '<span class="org__role label">Analysts</span>' +
+            '<span class="org__role org__role--ir label">IR members</span></li>';
+        }).join("") + "</ol>" +
+        '<div class="org__merge" aria-hidden="true"></div>' +
+        '<div class="org__bottom" data-reveal><span class="label">Analysts vote</span><strong>Model portfolio</strong></div>';
+    },
+    // Join: calendar-style semester view
+    calendar: function (el) {
+      var t = C.timeline || [];
+      el.innerHTML = t.map(function (m, i) {
+        return '<li class="cal__month" data-reveal style="--i:' + i + '">' +
+          '<div class="cal__head"><span class="label">' + pad2(i + 1) + '</span><span class="cal__abbr">' + esc(String(m.month).slice(0, 3)) + "</span></div>" +
+          '<div class="cal__bar" aria-hidden="true"></div>' +
+          '<p class="cal__label">' + esc(m.label) + "</p>" +
+          '<span class="label cal__full">' + esc(m.month) + "</span></li>";
       }).join("");
     }
   };
@@ -182,12 +212,26 @@
       if (key === "email") { el.href = "mailto:" + v; if (el.hasAttribute("data-fill")) el.textContent = v; }
       else el.href = v;
     });
-    // Optional hero photo
-    var photoMount = document.querySelector("[data-hero-photo]");
-    if (photoMount && C.heroPhoto) {
-      photoMount.innerHTML = '<img src="' + esc(C.heroPhoto) + '" alt="" fetchpriority="high">';
-      photoMount.hidden = false;
-    }
+    // Embedded form address from content.js
+    document.querySelectorAll("iframe[data-embed]").forEach(function (f) {
+      var u = L[f.getAttribute("data-embed")];
+      if (u && f.getAttribute("src") !== u) f.setAttribute("src", u);
+    });
+    // Photos (see "photos" in content.js). Empty spots stay hidden.
+    var P = C.photos || {};
+    if (C.heroPhoto && !P.homeHero) P.homeHero = C.heroPhoto;
+    document.querySelectorAll("[data-photo]").forEach(function (el) {
+      var src = P[el.getAttribute("data-photo")];
+      var host = el.closest("[data-photo-host]");
+      if (src) {
+        el.innerHTML = '<img src="' + esc(src) + '" alt="' + esc(el.getAttribute("data-alt") || "") + '" loading="' + (el.hasAttribute("data-eager") ? "eager" : "lazy") + '" decoding="async">';
+        el.hidden = false;
+        if (host) host.classList.add("has-photo");
+      } else {
+        el.hidden = true;
+        if (host) host.classList.add("no-photo");
+      }
+    });
   }
 
   /* ---------- Compounding curve ---------- */

@@ -20,9 +20,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:opsz,wght@14..32,400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&display=swap">
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="content.js" defer></script>
@@ -33,7 +31,9 @@
   <header data-site-header class="site-header"></header>
 
   <main id="main" tabindex="-1">
-    <section class="page-head" aria-labelledby="page-title">
+    <section class="page-head" aria-labelledby="page-title" data-photo-host>
+      <!-- PHOTO SPOT "approachHeader" (content.js) -->
+      <div class="page-head__photo photo" data-photo="approachHeader" data-eager hidden></div>
       <div class="hero__grid" aria-hidden="true"></div>
       <svg class="curve-svg" data-curve="band" preserveAspectRatio="none" aria-hidden="true"><path d=""></path></svg>
       <div class="wrap page-head__inner">
@@ -45,92 +45,120 @@
       </div>
     </section>
 
-    <!-- ============ 01 · WHY LONG-TERM ============ -->
+    <!-- ============ 01 · TIME HORIZON (diagram) ============ -->
     <section class="section" aria-labelledby="why-title">
       <div class="wrap">
         <div class="sec-head" data-reveal>
-          <span class="label num">01</span><span class="label">Time horizon</span><span class="label">10–20 years</span>
+          <span class="label num">01</span><span class="label">Time horizon</span><span class="label">Years 0–20</span>
         </div>
-        <h2 class="h2" id="why-title" data-reveal style="max-width: 20ch">Can a business keep growing its cash flows, reinvesting capital, and widening its moat for a decade or more?</h2>
+        <div class="sec-intro" style="margin-bottom:0">
+          <h2 class="h2" id="why-title" data-reveal>A different question, over a longer horizon.</h2>
+          <p data-reveal style="--i:1">Can a business keep growing its cash flows, reinvesting capital, and widening its moat for a decade or more?</p>
+        </div>
 
-        <div class="compare">
-          <div class="compare__col compare__col--them" data-reveal>
-            <span class="label">Typical analysis</span>
-            <div class="compare__big">3–5 yr</div>
-            <p>Looks a few years out and centers on catalysts.</p>
+        <figure class="horizon" data-reveal aria-label="Diagram: typical analysis covers years 3 to 5; MCF analysis covers years 10 to 20.">
+          <div class="horizon__rows">
+            <div class="horizon__row horizon__row--them" style="--from:3; --to:5">
+              <div class="horizon__tag"><span class="label">Typical analysis</span><strong>3–5 years · catalysts</strong></div>
+              <div class="horizon__band"></div>
+            </div>
+            <div class="horizon__row horizon__row--us" style="--from:10; --to:20">
+              <div class="horizon__tag"><span class="label">MCF</span><strong>10–20 years · compounding</strong></div>
+              <div class="horizon__band"></div>
+            </div>
           </div>
-          <div class="compare__col compare__col--us" data-reveal style="--i:1">
-            <span class="label">MCF</span>
-            <div class="compare__big">10–20 yr</div>
-            <p>Asks whether cash flows, reinvestment, and the moat can keep compounding.</p>
+          <div class="horizon__axis label" aria-hidden="true">
+            <span class="horizon__tick" style="--y:0">Year 0</span>
+            <span class="horizon__tick" style="--y:5">5</span>
+            <span class="horizon__tick" style="--y:10">10</span>
+            <span class="horizon__tick" style="--y:15">15</span>
+            <span class="horizon__tick" style="--y:20">20</span>
           </div>
-        </div>
+        </figure>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="noise-title">
-      <div class="wrap two-col">
-        <h2 class="h2 lead-col" id="noise-title" data-reveal>We look past short-term noise.</h2>
-        <div class="body-col prose" data-reveal style="--i:1">
-          <p>We are willing to look past short-term dips in margins or free cash flow when they come from R&amp;D or reinvestment that strengthens the business.</p>
-          <p>Our best opportunities come from a select few companies with the strongest mix of business quality and management.</p>
+    <section class="section" aria-labelledby="noise-title" data-photo-host>
+      <div class="wrap two-col with-figure">
+        <div class="lead-col">
+          <h2 class="h2" id="noise-title" data-reveal>We look past short-term noise.</h2>
+          <div class="prose muted" data-reveal style="--i:1; margin-top: 2rem">
+            <p>We are willing to look past short-term dips in margins or free cash flow when they come from R&amp;D or reinvestment that strengthens the business.</p>
+            <p>Our best opportunities come from a select few companies with the strongest mix of business quality and management.</p>
+          </div>
         </div>
+        <!-- PHOTO SPOT "approachLongTerm" (content.js). Hidden when empty. -->
+        <div class="body-col figure-col photo" data-photo="approachLongTerm" data-reveal hidden></div>
       </div>
     </section>
 
-    <!-- ============ 02 · RESEARCH PROCESS ============ -->
+    <!-- ============ 02 · RESEARCH PROCESS (pipeline) ============ -->
     <section class="section" aria-labelledby="process-title">
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <span class="label num">02</span><span class="label">Research process</span><span class="label">Eight steps</span>
         </div>
-        <div class="two-col" style="margin-bottom: clamp(3rem, 2rem + 3vw, 5rem)">
-          <h2 class="h2 lead-col" id="process-title" data-reveal>From first idea to ongoing coverage.</h2>
+        <div class="sec-intro">
+          <h2 class="h2" id="process-title" data-reveal>From first idea to ongoing coverage.</h2>
+          <p data-reveal style="--i:1">Every pitch follows the same eight steps, and coverage continues after the vote.</p>
         </div>
-        <ol class="steps" role="list">
-          <li class="step" data-reveal><span class="step__num label">01</span><span class="step__text">Identify long-term opportunities</span></li>
-          <li class="step" data-reveal><span class="step__num label">02</span><span class="step__text">Analyze the business, industry and competitive advantages</span></li>
-          <li class="step" data-reveal><span class="step__num label">03</span><span class="step__text">Evaluate management, financial quality and growth</span></li>
-          <li class="step" data-reveal><span class="step__num label">04</span><span class="step__text">Build projections and valuation</span></li>
-          <li class="step" data-reveal><span class="step__num label">05</span><span class="step__text">Write the pitch book</span></li>
-          <li class="step" data-reveal><span class="step__num label">06</span><span class="step__text">Present and defend the thesis</span></li>
-          <li class="step" data-reveal><span class="step__num label">07</span><span class="step__text">Analysts vote on additions to our model portfolio</span></li>
-          <li class="step step--final" data-reveal><span class="step__num label">08</span><span class="step__text">Keep covering the company after it is pitched</span></li>
+        <div class="pipeline__phases label" aria-hidden="true" data-reveal>
+          <span class="pipeline__phase" style="--span:4">Research</span>
+          <span class="pipeline__phase" style="--span:3">Pitch &amp; vote</span>
+          <span class="pipeline__phase pipeline__phase--last" style="--span:1">Coverage</span>
+        </div>
+        <ol class="pipeline" role="list">
+          <li class="pipe" data-reveal style="--i:0"><span class="pipe__dot"></span><span class="pipe__num label">01</span><span class="pipe__text">Identify long-term opportunities</span></li>
+          <li class="pipe" data-reveal style="--i:1"><span class="pipe__dot"></span><span class="pipe__num label">02</span><span class="pipe__text">Analyze the business, industry and competitive advantages</span></li>
+          <li class="pipe" data-reveal style="--i:2"><span class="pipe__dot"></span><span class="pipe__num label">03</span><span class="pipe__text">Evaluate management, financial quality and growth</span></li>
+          <li class="pipe" data-reveal style="--i:3"><span class="pipe__dot"></span><span class="pipe__num label">04</span><span class="pipe__text">Build projections and valuation</span></li>
+          <li class="pipe" data-reveal style="--i:4"><span class="pipe__dot"></span><span class="pipe__num label">05</span><span class="pipe__text">Write the pitch book</span></li>
+          <li class="pipe" data-reveal style="--i:5"><span class="pipe__dot"></span><span class="pipe__num label">06</span><span class="pipe__text">Present and defend the thesis</span></li>
+          <li class="pipe" data-reveal style="--i:6"><span class="pipe__dot"></span><span class="pipe__num label">07</span><span class="pipe__text">Analysts vote on additions to the model portfolio</span></li>
+          <li class="pipe" data-reveal style="--i:7"><span class="pipe__dot"></span><span class="pipe__num label">08</span><span class="pipe__text">Keep covering the company after it is pitched</span><span class="pipe__loop label">↻ Ongoing</span></li>
         </ol>
       </div>
     </section>
 
-    <!-- ============ 03 · SECTOR TEAMS (names come from content.js) ============ -->
+    <!-- ============ 03 · SECTOR TEAMS (structure diagram; names from content.js) ============ -->
     <section class="section on-ink" aria-labelledby="sectors-title">
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <span class="label num">03</span><span class="label">Sector teams</span><span class="label">Five teams</span>
         </div>
-        <div class="two-col" style="margin-bottom: clamp(3rem, 2rem + 3vw, 5rem)">
-          <h2 class="h2 lead-col" id="sectors-title" data-reveal>Five sector teams, each led by a sector head.</h2>
+        <div class="sec-intro">
+          <h2 class="h2" id="sectors-title" data-reveal>Five sector teams, one model portfolio.</h2>
+          <p data-reveal style="--i:1">Each team is led by a sector head. Analysts pitch, and IR members keep each company's management section current.</p>
         </div>
-        <ul class="sectors" role="list" data-render="sectors"></ul>
+        <div class="org" data-render="structure" role="img" aria-label="Diagram: the founding board oversees five sector teams (Technology and TMT, Healthcare, Financials, Industrials, Consumer and Retail). Each has a sector head, analysts and IR members, and all feed one model portfolio that analysts vote on."></div>
       </div>
     </section>
 
-    <!-- ============ 04 · PORTFOLIO NOTE ============ -->
-    <section class="section" aria-label="About our portfolio">
+    <!-- ============ 04 · PORTFOLIO ============ -->
+    <section class="section" aria-labelledby="port-title">
       <div class="wrap">
-        <div class="note" data-reveal>
-          <span class="label"><span style="color: var(--muted)">04 · </span>Our portfolio</span>
-          <p>We currently run an educational model portfolio. Our long-term goal is to manage a real investment fund.</p>
+        <div class="sec-head" data-reveal>
+          <span class="label num">04</span><span class="label">Our portfolio</span><span class="label">Today → long term</span>
+        </div>
+        <div class="sec-intro">
+          <h2 class="h2" id="port-title" data-reveal>Where we are, and where we are going.</h2>
+          <p data-reveal style="--i:1">We start with an educational portfolio and build toward managing real capital.</p>
+        </div>
+        <div class="stages" data-reveal>
+          <div class="stage"><span class="label">Today</span><strong>An educational model portfolio</strong></div>
+          <div class="stage__arrow" aria-hidden="true">→</div>
+          <div class="stage stage--goal"><span class="label">Long-term goal</span><strong>Manage a real investment fund</strong></div>
         </div>
       </div>
     </section>
 
     <section class="section cta" aria-labelledby="cta-title">
-      <svg class="curve-svg" data-curve="cta" preserveAspectRatio="none" aria-hidden="true"><path d=""></path></svg>
       <div class="wrap cta__inner">
         <div class="grid">
           <h2 class="h1" id="cta-title" data-reveal>Join our founding semester.</h2>
           <div class="cta__side" data-reveal style="--i:1">
             <p>No investing or finance experience required.</p>
-            <a class="btn btn--gold btn--xl" data-link="interestForm" href="https://forms.gle/9WQ3ye1uK8aGEkHG8" target="_blank" rel="noopener">Interest form <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--gold btn--xl" href="join.html#apply">Fill out the interest form <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>

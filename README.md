@@ -32,12 +32,13 @@ Almost everything that changes lives in **`content.js`**:
 
 | What you want to change | Where in `content.js` |
 |---|---|
-| A board member's title, photo or LinkedIn link | `board` |
+| Board members (name, title, photo, LinkedIn) | `board` |
 | Sector heads | `sectors` |
 | Semester timeline | `timeline` |
 | Interest form, email, Instagram, LinkedIn | `links` |
 | The row of numbers on the Home page | `stats` |
-| Hero photo | `heroPhoto` |
+| Photos (7 spots, see PHOTOS.md) | `photos` |
+| Embedded interest form | `links.interestFormEmbed` |
 
 ### Editing on GitHub (once the site is in a repo)
 1. Open the repo on github.com and click `content.js`.
@@ -54,8 +55,8 @@ If a page suddenly looks empty after an edit, a comma or quote mark was probably
 
 Photos show in black and white and turn to color on hover. If `photo` is empty, the card shows the person's initials.
 
-### Adding a hero photo
-Upload a wide photo (at least 2000 px across, under 500 KB) to `assets/`. Then set `heroPhoto: "assets/your-photo.jpg"` in `content.js`. The site darkens it automatically so the headline stays readable.
+### Adding photos
+See **PHOTOS.md** for what to look for in each of the 7 photo spots and how to upload them.
 
 ### Changing other text
 Paragraphs and headlines are in the page files: `index.html`, `approach.html`, `education.html`, `team.html` and `join.html`. Search for the sentence you want to change, and edit only the words between the tags.
@@ -80,7 +81,7 @@ assets/          Logos, favicon, social-share image, team photos
 
 ### Design reference
 - **Colors:** Ink `#0a1238` · Paper `#f3f0e8` · Gold `#e9b92f` (used sparingly) · Slate `#2c4a86`
-- **Fonts:** Newsreader for headlines, Switzer for body and navigation, IBM Plex Mono for labels and numbers
+- **Fonts:** Source Serif 4 for headlines, Inter for body and buttons, IBM Plex Mono for labels and numbers (all free from Google Fonts)
 - **Logos:** `assets/mcf-logo-on-dark.png` (gold, for dark backgrounds) and `assets/mcf-logo-on-light.png` (navy, for light backgrounds)
 
 ---

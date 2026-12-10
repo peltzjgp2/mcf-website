@@ -20,9 +20,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:opsz,wght@14..32,400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&display=swap">
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="content.js" defer></script>
@@ -33,7 +31,9 @@
   <header data-site-header class="site-header"></header>
 
   <main id="main" tabindex="-1">
-    <section class="page-head" aria-labelledby="page-title">
+    <section class="page-head" aria-labelledby="page-title" data-photo-host>
+      <!-- PHOTO SPOT "joinHeader" (content.js) -->
+      <div class="page-head__photo photo" data-photo="joinHeader" data-eager hidden></div>
       <div class="hero__grid" aria-hidden="true"></div>
       <svg class="curve-svg" data-curve="band" preserveAspectRatio="none" aria-hidden="true"><path d=""></path></svg>
       <div class="wrap page-head__inner">
@@ -41,8 +41,8 @@
         <h1 class="h1" id="page-title" data-hero style="--i:1">Join our founding semester.</h1>
         <div class="page-head__lead grid" data-hero style="--i:2">
           <div class="lead" style="display:flex; flex-direction:column; gap:1.75rem; align-items:flex-start">
-            <p>Recruiting opens in January 2027. Fill out the interest form and we will be in touch.</p>
-            <a class="btn btn--gold btn--xl" data-link="interestForm" href="https://forms.gle/9WQ3ye1uK8aGEkHG8" target="_blank" rel="noopener">Interest form <span class="arrow" aria-hidden="true">→</span></a>
+            <p>Recruiting opens in January 2027. Fill out the interest form below and we will be in touch.</p>
+            <a class="btn btn--gold btn--xl" href="#apply">Go to the interest form <span class="arrow" aria-hidden="true">↓</span></a>
           </div>
         </div>
       </div>
@@ -50,17 +50,14 @@
 
     <!-- ============ 01 · WHO CAN JOIN ============ -->
     <section class="section" aria-labelledby="who-title">
-      <div class="wrap two-col">
-        <div class="lead-col">
-          <div class="sec-head" data-reveal style="margin-bottom: 2rem">
-            <span class="label num">01</span><span class="label">Who can join</span>
-          </div>
-          <h2 class="h2" id="who-title" data-reveal>Anyone at Michigan who wants to think like an owner.</h2>
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <span class="label num">01</span><span class="label" id="who-title">Who can join</span><span class="label">Everyone at Michigan</span>
         </div>
-        <ul class="eligibility body-col" role="list" data-reveal style="--i:1; align-self:end">
-          <li><span class="label">A</span>Open to students from every school and major at Michigan.</li>
-          <li><span class="label">B</span>No investing or finance experience required.</li>
-        </ul>
+        <div class="statements">
+          <div class="statement" data-reveal><span class="label">A · Any school, any major</span><p>Open to students from every school at Michigan.</p></div>
+          <div class="statement" data-reveal style="--i:1"><span class="label">B · No experience needed</span><p>No investing or finance background required.</p></div>
+        </div>
       </div>
     </section>
 
@@ -70,40 +67,49 @@
         <div class="sec-head" data-reveal>
           <span class="label num">02</span><span class="label">What members get</span><span class="label">Four things</span>
         </div>
-        <div class="two-col" style="margin-bottom: clamp(3rem, 2rem + 3vw, 5rem)">
-          <h2 class="h2 lead-col" id="gets-title" data-reveal>What you get as a member.</h2>
+        <div class="sec-intro">
+          <h2 class="h2" id="gets-title" data-reveal>What you get as a member.</h2>
+          <p data-reveal style="--i:1">Skills, real research experience, people to learn from, and friends to do it with.</p>
         </div>
         <div class="gets">
-          <div data-reveal><span class="label">01</span><h3 class="h3">Education</h3><p>Business and investing education.</p></div>
-          <div data-reveal style="--i:1"><span class="label">02</span><h3 class="h3">Equity research</h3><p>Research on real companies.</p></div>
+          <div data-reveal><span class="label">01</span><h3 class="h3">Education</h3><p>Business and investing education across four disciplines.</p></div>
+          <div data-reveal style="--i:1"><span class="label">02</span><h3 class="h3">Equity research</h3><p>Research on real companies with a sector team.</p></div>
           <div data-reveal style="--i:2"><span class="label">03</span><h3 class="h3">Speakers &amp; mentors</h3><p>Guest speakers and mentorship.</p></div>
           <div data-reveal style="--i:3"><span class="label">04</span><h3 class="h3">Community</h3><p>A tight-knit community with regular socials.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 03 · SEMESTER TIMELINE (from content.js) ============ -->
+    <!-- ============ 03 · SEMESTER (calendar; from content.js) ============ -->
     <section class="section" aria-labelledby="time-title">
       <div class="wrap">
         <div class="sec-head" data-reveal>
-          <span class="label num">03</span><span class="label">Semester timeline</span><span class="label" data-render="timelineTitle">Winter 2027</span>
+          <span class="label num">03</span><span class="label">Semester calendar</span><span class="label" data-render="timelineTitle">Winter 2027</span>
         </div>
-        <div class="two-col" style="margin-bottom: clamp(3rem, 2rem + 3vw, 5rem)">
-          <h2 class="h2 lead-col" id="time-title" data-reveal>From recruiting to pitches in four months.</h2>
+        <div class="sec-intro">
+          <h2 class="h2" id="time-title" data-reveal>From recruiting to pitches in four months.</h2>
+          <p data-reveal style="--i:1">Here is how the founding semester runs.</p>
         </div>
-        <ol class="timeline" role="list" data-render="timeline"></ol>
+        <ol class="cal" role="list" data-render="calendar"></ol>
       </div>
     </section>
 
-    <!-- ============ APPLY ============ -->
-    <section class="section cta apply" aria-labelledby="apply-title">
-      <svg class="curve-svg" data-curve="cta" preserveAspectRatio="none" aria-hidden="true"><path d=""></path></svg>
-      <div class="wrap cta__inner">
-        <div class="apply__row">
-          <h2 class="h1" id="apply-title" data-reveal>Start with the interest form.</h2>
-          <div class="apply__act" data-reveal style="--i:1">
-            <a class="btn btn--gold btn--xl" data-link="interestForm" href="https://forms.gle/9WQ3ye1uK8aGEkHG8" target="_blank" rel="noopener">Open the interest form <span class="arrow" aria-hidden="true">→</span></a>
-            <span class="label" style="color: var(--muted-on-ink)">Questions? <a class="text-link" data-link="email" data-fill href="mailto:michigancompoundingfund@gmail.com">michigancompoundingfund@gmail.com</a></span>
+    <!-- ============ 04 · INTEREST FORM (embedded Google Form) ============ -->
+    <section class="section on-ink" id="apply" aria-labelledby="apply-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <span class="label num">04</span><span class="label">Interest form</span><span class="label">Takes a few minutes</span>
+        </div>
+        <div class="apply-form">
+          <div class="apply-form__intro" data-reveal>
+            <h2 class="h1" id="apply-title">Start with the interest form.</h2>
+            <p>Tell us a little about yourself. We will reach out with next steps as recruiting opens in January.</p>
+            <span class="label">Form not loading? <a class="text-link" data-link="interestForm" href="https://forms.gle/9WQ3ye1uK8aGEkHG8" target="_blank" rel="noopener">Open it in a new tab ↗</a></span>
+            <span class="label">Questions? <a class="text-link" data-link="email" data-fill href="mailto:michigancompoundingfund@gmail.com">michigancompoundingfund@gmail.com</a></span>
+          </div>
+          <div class="apply-form__card" data-reveal style="--i:1">
+            <!-- The form address comes from "interestFormEmbed" in content.js -->
+            <iframe data-embed="interestFormEmbed" title="MCF interest form" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLScuzXZUKHOCXzKTAYuQ8-_aihFbynAqCKixq9qONBKf1zJyJw/viewform?embedded=true">Loading…</iframe>
           </div>
         </div>
       </div>

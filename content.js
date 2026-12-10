@@ -19,6 +19,10 @@ window.MCF = {
      --------------------------------------------------------------- */
   links: {
     interestForm: "https://forms.gle/9WQ3ye1uK8aGEkHG8",
+    // The same form, in the version that embeds on the Join page.
+    // If you make a new form: in Google Forms click Send → < > (embed),
+    // and paste just the address from inside src="..." here.
+    interestFormEmbed: "https://docs.google.com/forms/d/e/1FAIpQLScuzXZUKHOCXzKTAYuQ8-_aihFbynAqCKixq9qONBKf1zJyJw/viewform?embedded=true",
     email: "michigancompoundingfund@gmail.com",
     instagram: "https://www.instagram.com/mcf_michigan/",
     instagramHandle: "@mcf_michigan",
@@ -26,13 +30,24 @@ window.MCF = {
   },
 
   /* ---------------------------------------------------------------
-     HERO PHOTO (optional)
-     Upload a photo into the "assets" folder, then type its file name
-     here, for example: "assets/hero.jpg"
-     Leave it as "" to keep the plain dark background with the curve.
-     Tip: use a wide photo at least 2000 pixels across, under 500 KB.
+     PHOTOS (all optional)
+     Upload a photo into the "assets/photos" folder, then type its path
+     between the quotes, e.g. "assets/photos/skyline.jpg".
+     Leave a spot as "" and that part of the site simply shows no photo,
+     so nothing ever looks empty or broken.
+     The site tints every photo navy and black-and-white automatically so
+     they all match. See PHOTOS.md for what to look for in each spot.
+     Tip: landscape photos, about 2400 px wide, under 600 KB each.
      --------------------------------------------------------------- */
-  heroPhoto: "",
+  photos: {
+    homeHero:        "",   // Home, behind the big headline
+    homeBand:        "",   // Home, full-width photo between About and Philosophy
+    approachHeader:  "",   // Approach page, top banner
+    approachLongTerm:"",   // Approach page, beside "We look past short-term noise"
+    educationHeader: "",   // Education page, top banner
+    educationIR:     "",   // Education page, Investor Relations section
+    joinHeader:      ""    // Join page, top banner
+  },
 
   /* ---------------------------------------------------------------
      FOUNDING STATS: the row of numbers on the Home page
@@ -47,21 +62,23 @@ window.MCF = {
 
   /* ---------------------------------------------------------------
      FOUNDING BOARD: shown on the Team page
-     • title:    change "Founding Board Member" once titles are final
+     The board is still growing, so these are placeholders for now.
+     For each person, fill in:
+     • name:     their full name (leave "" to show a placeholder card)
+     • title:    e.g. "Founding Board Member"
      • photo:    upload a headshot into "assets/team/" and put its path
-                 here, e.g. "assets/team/eshan-marathe.jpg"
-                 (portrait/vertical photos look best). Leave "" to show
-                 initials instead.
+                 here, e.g. "assets/team/first-last.jpg" (portrait photos
+                 look best). Leave "" to show their initials instead.
      • linkedin: paste the full LinkedIn profile URL, or leave ""
-     To add a person, copy one { ... } block, paste it after the last
-     one, and make sure there is a comma between blocks.
+     To add a person, copy one { ... } line, paste it after the last one,
+     and make sure there is a comma between lines. The grid fills rows
+     of four, so 4 or 8 people look tidiest on a computer.
      --------------------------------------------------------------- */
   board: [
-    { name: "Eshan Marathe",   title: "Founding Board Member", photo: "", linkedin: "" },
-    { name: "Gabriela Afram",  title: "Founding Board Member", photo: "", linkedin: "" },
-    { name: "Sanghoo Ahn",     title: "Founding Board Member", photo: "", linkedin: "" },
-    { name: "Myles Rontal",    title: "Founding Board Member", photo: "", linkedin: "" },
-    { name: "Joshua Peltz",    title: "Founding Board Member", photo: "", linkedin: "" }
+    { name: "", title: "Founding Board Member", photo: "", linkedin: "" },
+    { name: "", title: "Founding Board Member", photo: "", linkedin: "" },
+    { name: "", title: "Founding Board Member", photo: "", linkedin: "" },
+    { name: "", title: "Founding Board Member", photo: "", linkedin: "" }
   ],
 
   /* ---------------------------------------------------------------

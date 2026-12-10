@@ -20,9 +20,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:opsz,wght@14..32,400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&display=swap">
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="content.js" defer></script>
@@ -33,7 +31,9 @@
   <header data-site-header class="site-header"></header>
 
   <main id="main" tabindex="-1">
-    <section class="page-head" aria-labelledby="page-title">
+    <section class="page-head" aria-labelledby="page-title" data-photo-host>
+      <!-- PHOTO SPOT "educationHeader" (content.js) -->
+      <div class="page-head__photo photo" data-photo="educationHeader" data-eager hidden></div>
       <div class="hero__grid" aria-hidden="true"></div>
       <svg class="curve-svg" data-curve="band" preserveAspectRatio="none" aria-hidden="true"><path d=""></path></svg>
       <div class="wrap page-head__inner">
@@ -45,111 +45,127 @@
       </div>
     </section>
 
-    <!-- ============ 01 · DISCIPLINES ============ -->
+    <!-- ============ 01 · DISCIPLINES (matrix) ============ -->
     <section class="section" aria-labelledby="disc-title">
       <div class="wrap">
         <div class="sec-head" data-reveal>
-          <span class="label num">01</span><span class="label">Disciplines</span><span class="label">Four tracks</span>
+          <span class="label num">01</span><span class="label">Disciplines</span><span class="label">2 × 2</span>
         </div>
-        <h2 class="visually-hidden" id="disc-title">The four disciplines</h2>
-        <div class="disciplines">
-          <div class="discipline" data-reveal>
-            <span class="label">A · Finance &amp; Accounting</span>
+        <div class="sec-intro">
+          <h2 class="h2" id="disc-title" data-reveal>What every member learns.</h2>
+          <p data-reveal style="--i:1">Four disciplines that together explain how a business works, how it competes, and how it earns investors' trust.</p>
+        </div>
+        <div class="matrix" data-reveal>
+          <div class="matrix__cell">
+            <span class="label">A · Numbers</span>
             <h3 class="h2">Finance &amp; Accounting</h3>
             <p class="topics">Financial statements, modeling, valuation, and capital allocation.</p>
           </div>
-          <div class="discipline" data-reveal style="--i:1">
-            <span class="label">B · Strategy &amp; Consulting</span>
+          <div class="matrix__cell">
+            <span class="label">B · Competition</span>
             <h3 class="h2">Strategy &amp; Consulting</h3>
             <p class="topics">Competitive advantages, industry analysis, and corporate strategy.</p>
           </div>
-          <div class="discipline" data-reveal>
-            <span class="label">C · Entrepreneurship</span>
+          <div class="matrix__cell">
+            <span class="label">C · Building</span>
             <h3 class="h2">Entrepreneurship</h3>
             <p class="topics">Business creation, innovation, unit economics, and scalability.</p>
           </div>
-          <div class="discipline discipline--ir" data-reveal style="--i:1">
-            <span class="label">D · Investor Relations</span>
+          <div class="matrix__cell matrix__cell--ir">
+            <span class="label">D · Trust · Our difference</span>
             <h3 class="h2">Investor Relations</h3>
             <p class="topics">Management, corporate communication, shareholder relationships, and management credibility.</p>
           </div>
+        </div>
+        <div class="taught" data-reveal>
+          <span class="label">Who teaches</span>
+          <p>Upperclassmen and industry professionals. <em>Not freshmen teaching freshmen.</em></p>
         </div>
       </div>
     </section>
 
     <!-- ============ 02 · INVESTOR RELATIONS FEATURE ============ -->
-    <section class="section on-ink" aria-labelledby="ir-title">
+    <section class="section on-ink" aria-labelledby="ir-title" data-photo-host>
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <span class="label num">02</span><span class="label">Investor Relations</span><span class="label">What makes MCF different</span>
         </div>
         <h2 class="ir-quote" id="ir-title" data-reveal><span class="q">“</span>Can we trust this management team over 10+&nbsp;years?<span class="q">”</span></h2>
-        <div class="ir-intro grid" data-reveal style="--i:1">
-          <p>Investor relations runs through the whole club rather than sitting in a separate track. Every pitch book answers this question in its own IR &amp; management section.</p>
-        </div>
 
-        <div class="ir-blocks">
-          <div class="ir-block" data-reveal>
-            <span class="label">01 · In every pitch book</span>
-            <h3 class="h3">The IR &amp; management section</h3>
-            <ul class="ir-list" role="list">
-              <li>Guidance versus actual results</li>
-              <li>How clearly management explains capital allocation</li>
-              <li>The quality of shareholder letters and earnings calls: transparency, consistency, and how they handle bad news</li>
-              <li>Insider ownership and major shareholders</li>
-            </ul>
+        <!-- PHOTO SPOT "educationIR" (content.js). Hidden when empty. -->
+        <div class="ir-photo photo" data-photo="educationIR" data-reveal hidden></div>
+
+        <div class="ir-grid">
+          <div class="pitchbook" data-reveal aria-label="Example pitch book contents with the IR and management section highlighted">
+            <div class="pitchbook__head label"><span>MCF · Pitch book</span><span>Contents</span></div>
+            <p class="pitchbook__title">Every pitch book, section by section</p>
+            <ol>
+              <li><span class="label">01</span>Business &amp; industry<span class="dots"></span></li>
+              <li><span class="label">02</span>Competitive advantages<span class="dots"></span></li>
+              <li><span class="label">03</span>Financial quality &amp; growth<span class="dots"></span></li>
+              <li><span class="label">04</span>Projections &amp; valuation<span class="dots"></span></li>
+              <li class="is-ir"><span class="label">05</span>IR &amp; management<span class="dots"></span><span class="label">IR</span>
+                <ul class="pitchbook__checks">
+                  <li>Guidance versus actual results</li>
+                  <li>How clearly management explains capital allocation</li>
+                  <li>Shareholder letters and earnings calls: transparency, consistency, handling bad news</li>
+                  <li>Insider ownership and major shareholders</li>
+                </ul>
+              </li>
+            </ol>
           </div>
-          <div class="ir-block" data-reveal style="--i:1">
-            <span class="label">02 · Inside the sector teams</span>
-            <h3 class="h3">Ongoing coverage</h3>
-            <p>IR members work inside the sector teams and keep the IR &amp; management section updated as part of ongoing coverage.</p>
-          </div>
-          <div class="ir-block" data-reveal>
-            <span class="label">03 · First-semester lessons</span>
-            <h3 class="h3">Reading management</h3>
-            <ul class="ir-list" role="list">
-              <li>Reading an earnings call critically</li>
-              <li>Judging management credibility</li>
-              <li>What makes a great shareholder letter</li>
-            </ul>
-          </div>
-          <div class="ir-block" data-reveal style="--i:1">
-            <span class="label">04 · Hands-on projects</span>
-            <h3 class="h3">Practice, not just theory</h3>
-            <ul class="ir-list" role="list">
-              <li>Mock earnings calls: one team plays management, another plays analysts</li>
-              <li>IR reviews of real companies' investor materials</li>
-            </ul>
+          <div class="ir-side">
+            <div data-reveal>
+              <span class="label">Runs through the whole club</span>
+              <h3 class="h3">Not a separate track</h3>
+              <p>IR members work inside the sector teams and keep each company's IR &amp; management section updated as part of ongoing coverage.</p>
+            </div>
+            <div data-reveal style="--i:1">
+              <span class="label">First-semester lessons</span>
+              <ul class="ir-list" role="list">
+                <li>Reading an earnings call critically</li>
+                <li>Judging management credibility</li>
+                <li>What makes a great shareholder letter</li>
+              </ul>
+            </div>
+            <div data-reveal style="--i:2">
+              <span class="label">Hands-on projects</span>
+              <p>Mock earnings calls, and IR reviews of real companies' investor materials.</p>
+              <div class="mockcall" aria-label="Mock earnings call: one team plays management, another plays analysts">
+                <div class="mockcall__side"><p class="label">Team A plays</p><strong>Management</strong></div>
+                <div class="mockcall__arrow" aria-hidden="true"><span>⇄</span>Call</div>
+                <div class="mockcall__side"><p class="label">Team B plays</p><strong>Analysts</strong></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 03 · BEYOND THE CURRICULUM ============ -->
+    <!-- ============ 03 · ALSO PART OF MEMBERSHIP ============ -->
     <section class="section" aria-labelledby="beyond-title">
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <span class="label num">03</span><span class="label">Beyond the curriculum</span><span class="label">Members</span>
         </div>
-        <div class="two-col" style="margin-bottom: clamp(3rem, 2rem + 3vw, 5rem)">
-          <h2 class="h2 lead-col" id="beyond-title" data-reveal>Learning from people who have done the work.</h2>
-        </div>
-        <div class="beyond">
-          <div data-reveal><span class="label">01</span><h3 class="h3">Guest speakers</h3></div>
-          <div data-reveal style="--i:1"><span class="label">02</span><h3 class="h3">Mentorship</h3></div>
-          <div data-reveal style="--i:2"><span class="label">03</span><h3 class="h3">Recruiting prep</h3></div>
+        <div class="also" data-reveal>
+          <h2 class="label" id="beyond-title">Also part of membership</h2>
+          <ul role="list">
+            <li>Guest speakers</li>
+            <li>Mentorship</li>
+            <li>Recruiting prep</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section class="section cta" aria-labelledby="cta-title">
-      <svg class="curve-svg" data-curve="cta" preserveAspectRatio="none" aria-hidden="true"><path d=""></path></svg>
       <div class="wrap cta__inner">
         <div class="grid">
           <h2 class="h1" id="cta-title" data-reveal>Join our founding semester.</h2>
           <div class="cta__side" data-reveal style="--i:1">
             <p>No investing or finance experience required.</p>
-            <a class="btn btn--gold btn--xl" data-link="interestForm" href="https://forms.gle/9WQ3ye1uK8aGEkHG8" target="_blank" rel="noopener">Interest form <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--gold btn--xl" href="join.html#apply">Fill out the interest form <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>

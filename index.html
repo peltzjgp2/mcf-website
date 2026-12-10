@@ -25,9 +25,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:opsz,wght@14..32,400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&display=swap">
   <link rel="stylesheet" href="css/site.css">
 
   <script>
@@ -61,10 +59,9 @@
   <main id="main" tabindex="-1">
 
     <!-- ============ HERO ============ -->
-    <section class="hero" aria-labelledby="hero-title">
-      <!-- OPTIONAL HERO PHOTO: set "heroPhoto" in content.js (e.g. "assets/hero.jpg").
-           Until then the hero uses the dark background and the curve below. -->
-      <div class="hero__photo" data-hero-photo hidden></div>
+    <section class="hero" aria-labelledby="hero-title" data-photo-host>
+      <!-- PHOTO SPOT "homeHero": set it in content.js. Without it the hero uses the dark background and the curve. -->
+      <div class="hero__photo photo" data-photo="homeHero" data-eager hidden></div>
       <div class="hero__grid" aria-hidden="true"></div>
       <svg class="curve-svg" data-curve="hero" preserveAspectRatio="none" aria-hidden="true"><path d=""></path><circle r="3"></circle></svg>
 
@@ -93,15 +90,18 @@
         <div class="sec-head" data-reveal>
           <span class="label num">01</span><span class="label">About MCF</span><span class="label">Launching Winter 2027</span>
         </div>
-        <div class="grid">
-          <h2 class="h2 about__statement" id="about-title" data-reveal>A new long-term investing club, launching Winter&nbsp;2027.</h2>
-          <div class="about__body prose" data-reveal style="--i:1">
-            <p>MCF is built around fundamental investing and business analysis on a 5 to 20 year horizon.</p>
-            <p>We study companies the way long-term owners do, with an emphasis on business quality, sustainable growth, and valuation.</p>
-          </div>
+        <div class="sec-intro" style="margin-bottom:0">
+          <h2 class="h2" id="about-title" data-reveal>A new long-term investing club, launching Winter&nbsp;2027.</h2>
+          <p data-reveal style="--i:1">Fundamental investing and business analysis on a 5 to 20 year horizon, with an emphasis on business quality, sustainable growth, and valuation.</p>
         </div>
         <div class="stats" data-render="stats" aria-label="Founding facts"></div>
       </div>
+    </section>
+
+    <!-- ============ PHOTO BAND (spot "homeBand"; hidden until a photo is set) ============ -->
+    <section class="band" data-photo-host aria-hidden="true">
+      <div class="band__photo photo" data-photo="homeBand" hidden></div>
+      <div class="wrap band__cap"><span class="label"><span>Owners, not traders</span><span>5–20 year horizon</span></span></div>
     </section>
 
     <!-- ============ 02 · PHILOSOPHY ============ -->
@@ -110,8 +110,9 @@
         <div class="sec-head" data-reveal>
           <span class="label num">02</span><span class="label">Philosophy</span><span class="label">Three pillars</span>
         </div>
-        <div class="two-col" style="margin-bottom: clamp(3rem, 2rem + 3vw, 5rem)">
-          <h2 class="h2 lead-col" id="phil-title" data-reveal>Three pillars guide every pitch. Quality comes first.</h2>
+        <div class="sec-intro">
+          <h2 class="h2" id="phil-title" data-reveal>Three pillars guide every pitch.</h2>
+          <p data-reveal style="--i:1">Every company we pitch is judged on business quality, growth runway, and price. Quality comes first.</p>
         </div>
         <ol class="pillars" role="list">
           <li class="pillar pillar--first" data-reveal>
@@ -139,8 +140,9 @@
         <div class="sec-head" data-reveal>
           <span class="label num">03</span><span class="label">How it works</span><span class="label">Research + Education</span>
         </div>
-        <div class="two-col" style="margin-bottom: clamp(3rem, 2rem + 3vw, 5rem)">
-          <h2 class="h2 lead-col" id="how-title" data-reveal>Two halves of one club.</h2>
+        <div class="sec-intro">
+          <h2 class="h2" id="how-title" data-reveal>Two halves of one club.</h2>
+          <p data-reveal style="--i:1">Members research real companies and learn the skills behind the research, side by side.</p>
         </div>
         <div class="split">
           <div class="split__col" data-reveal>
@@ -165,8 +167,9 @@
         <div class="sec-head" data-reveal>
           <span class="label num">04</span><span class="label">Founding semester</span><span class="label" data-render="timelineTitle">Winter 2027</span>
         </div>
-        <div class="two-col" style="margin-bottom: clamp(3rem, 2rem + 3vw, 5rem)">
-          <h2 class="h2 lead-col" id="time-title" data-reveal>The first semester, month by month.</h2>
+        <div class="sec-intro">
+          <h2 class="h2" id="time-title" data-reveal>The first semester, month by month.</h2>
+          <p data-reveal style="--i:1">From recruiting in January to pitches and voting in April.</p>
         </div>
         <ol class="timeline" role="list" data-render="timeline"></ol>
       </div>
@@ -174,13 +177,12 @@
 
     <!-- ============ CTA ============ -->
     <section class="section cta" aria-labelledby="cta-title">
-      <svg class="curve-svg" data-curve="cta" preserveAspectRatio="none" aria-hidden="true"><path d=""></path></svg>
       <div class="wrap cta__inner">
         <div class="grid">
           <h2 class="h1" id="cta-title" data-reveal>Join our founding semester.</h2>
           <div class="cta__side" data-reveal style="--i:1">
             <p>Open to students from every school and major at Michigan. No investing or finance experience required.</p>
-            <a class="btn btn--gold btn--xl" data-link="interestForm" href="https://forms.gle/9WQ3ye1uK8aGEkHG8" target="_blank" rel="noopener">Interest form <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--gold btn--xl" href="join.html#apply">Fill out the interest form <span class="arrow" aria-hidden="true">→</span></a>
             <a class="text-link label" href="join.html">What members get</a>
           </div>
         </div>
