@@ -936,3 +936,100 @@ html { scroll-behavior: smooth; }
 /* Photo layers sit behind the text, not in the page flow */
 .hero__photo.photo, .page-head__photo.photo, .band__photo.photo { position: absolute; inset: 0; z-index: 0; }
 .hero__photo.photo img, .page-head__photo.photo img { height: 100%; }
+
+/* =====================================================================
+   v3: plain-language pass, name, cards, links, definitions
+   ===================================================================== */
+
+/* Hero: the full club name, big and clear */
+.hero__name {
+  font-family: var(--serif); font-weight: 400; color: var(--gold);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.6rem); line-height: 1.1; letter-spacing: -0.015em;
+  margin-bottom: .9rem;
+}
+.hero__eyebrow { margin-bottom: clamp(1.25rem, .8rem + 1.6vw, 2.25rem); }
+
+/* Section intro with a body block */
+.sec-intro > .sec-intro__body { grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 1.25rem; padding-bottom: .35rem; }
+.sec-intro__body p { color: var(--muted); font-size: 1.0625rem; max-width: 30rem; }
+.sec-intro__aside { border-left: 2px solid var(--gold); padding-left: 1rem; font-size: 1rem !important; }
+.sec-intro__aside strong { color: var(--text); font-weight: 600; }
+@media (max-width: 900px) { .sec-intro > .sec-intro__body { grid-column: 1 / -1; } }
+
+/* Links that sit inside muted text should still look like links */
+.sec-intro p a, .prose a, .gets p a { color: var(--text); }
+.text-link--on-ink, .on-ink .sec-intro p a, .gets p a { color: var(--paper); }
+.gets p a { display: inline-block; margin-top: .4rem; }
+
+/* Clickable stats */
+.stat--link { text-decoration: none; color: inherit; transition: background-color .3s var(--ease); }
+.stat__go { display: inline-block; margin-left: .4rem; opacity: 0; transform: translateX(-4px); transition: opacity .3s var(--ease), transform .3s var(--ease); color: var(--gold); }
+.stat--link:hover .stat__go, .stat--link:focus-visible .stat__go { opacity: 1; transform: none; }
+.stat--link:hover .stat__value { color: var(--slate); }
+@media (hover: none) { .stat__go { opacity: 1; transform: none; } }
+
+/* Home: Research / Education cards with photos, whole card clickable */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+.card-link {
+  display: flex; flex-direction: column; text-decoration: none; color: inherit;
+  border-top: 1px solid var(--ink); padding-top: 1.5rem;
+}
+.card-link__photo { aspect-ratio: 16 / 9; margin-bottom: 1.75rem; }
+.card-link__photo img { transition: transform 1.2s var(--ease); }
+.card-link:hover .card-link__photo img { transform: scale(1.04); }
+.card-link .label { color: var(--slate); margin-bottom: 1rem; }
+.card-link p { color: var(--muted); margin-top: 1rem; max-width: 34rem; }
+.card-link__more { margin-top: 1.75rem; font-weight: 500; display: inline-flex; gap: .5rem; align-items: center; border-bottom: 1px solid currentColor; align-self: flex-start; padding-bottom: 2px; }
+.card-link__more span { transition: transform .3s var(--ease); }
+.card-link:hover .card-link__more span { transform: translateX(4px); }
+@media (max-width: 760px) { .cards { grid-template-columns: 1fr; row-gap: 3.5rem; } }
+
+/* CTA band with photo */
+.cta__photo { position: absolute !important; inset: 0; z-index: 0; }
+.cta__photo.photo::after { mix-blend-mode: normal; opacity: 1; background: linear-gradient(90deg, rgba(10,18,56,.95) 0%, rgba(10,18,56,.82) 55%, rgba(10,18,56,.7) 100%); }
+.cta__photo img { height: 100%; }
+
+/* Education: the IR cell is a link down to the IR section */
+a.matrix__cell { text-decoration: none; color: inherit; transition: background-color .3s var(--ease); }
+a.matrix__cell--ir:hover { background: #0e1a4f; }
+.matrix__more { margin-top: 1.5rem; color: var(--gold) !important; padding-bottom: 0 !important; margin-bottom: 0 !important; }
+
+/* Next-page link above the CTA */
+.next-page { border-top: 1px solid var(--rule); }
+.next-page__link {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.5rem;
+  padding-block: clamp(1.75rem, 1.25rem + 2vw, 3rem); text-decoration: none; color: inherit;
+}
+.next-page__link .label { color: var(--slate); }
+.next-page__title { font-family: var(--serif); font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.25rem); letter-spacing: -0.015em; line-height: 1.15; }
+.next-page__arrow { font-size: 1.75rem; transition: transform .35s var(--ease); }
+.next-page__link:hover .next-page__arrow { transform: translateX(8px); }
+.next-page__link:hover .next-page__title { color: var(--slate); }
+@media (max-width: 600px) { .next-page__link { grid-template-columns: 1fr auto; } .next-page__link .label { grid-column: 1 / -1; } }
+
+/* Join: social links */
+.socials { display: flex; flex-direction: column; gap: .75rem; margin-top: 2rem; }
+.social {
+  display: grid; grid-template-columns: 6.5rem 1fr auto; align-items: baseline; gap: 1rem;
+  padding: .9rem 1rem; border: 1px solid var(--rule-ink); text-decoration: none; color: var(--paper);
+  transition: border-color .3s var(--ease), background-color .3s var(--ease);
+}
+.social .label { color: var(--muted-on-ink); margin: 0 !important; }
+.social strong { font-weight: 500; }
+.social:hover { border-color: var(--gold); background: rgba(233,185,47,.06); }
+
+/* Plain-English definitions */
+.term {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: help;
+  border-bottom: 1px dashed currentColor; text-underline-offset: 3px;
+}
+.term::after { content: "?"; display: inline-grid; place-items: center; width: 1.05em; height: 1.05em; margin-left: .2em; border-radius: 50%; font-family: var(--sans); font-size: .62em; font-weight: 600; vertical-align: .35em; background: var(--gold); color: var(--ink); }
+.term[aria-expanded="true"] { color: var(--slate); }
+.on-ink .term[aria-expanded="true"] { color: var(--gold); }
+.term-tip {
+  position: absolute; z-index: 80; max-width: min(19rem, calc(100vw - 24px));
+  background: var(--ink); color: var(--paper); border: 1px solid rgba(233,185,47,.5);
+  padding: .8rem 1rem; font-family: var(--sans); font-size: .9375rem; line-height: 1.45;
+  box-shadow: 0 10px 30px rgba(10,18,56,.25);
+}
+.term-tip[hidden] { display: none; }

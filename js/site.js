@@ -132,10 +132,12 @@
   var renderers = {
     stats: function (el) {
       el.innerHTML = (C.stats || []).map(function (s, i) {
-        return '<div class="stat" data-reveal style="--i:' + i + '">' +
-          '<span class="stat__idx label">' + pad2(i + 1) + "</span>" +
+        var tag = s.link ? 'a href="' + esc(s.link) + '"' : "div";
+        var end = s.link ? "a" : "div";
+        return "<" + tag + ' class="stat' + (s.link ? " stat--link" : "") + '" data-reveal style="--i:' + i + '">' +
+          '<span class="stat__idx label">' + pad2(i + 1) + (s.link ? ' <span class="stat__go" aria-hidden="true">→</span>' : "") + "</span>" +
           '<div class="stat__value">' + esc(s.value) + "</div>" +
-          '<div class="stat__label label">' + esc(s.label) + "</div></div>";
+          '<div class="stat__label label">' + esc(s.label) + "</div></" + end + ">";
       }).join("");
     },
     timeline: function (el) {
@@ -234,6 +236,49 @@
     });
   }
 
+  /* ---------- Plain-English definitions for finance words ----------
+     In a page: <button type="button" class="term" data-def="...">word</button>
+     Hover (computer) or tap (phone) shows the definition. */
+  function initTerms() {
+    var terms = document.querySelectorAll(".term[data-def]");
+    if (!terms.length) return;
+    var tip = document.createElement("div");
+    tip.className = "term-tip"; tip.id = "term-tip"; tip.setAttribute("role", "tooltip"); tip.hidden = true;
+    document.body.appendChild(tip);
+    var current = null;
+    function place(el) {
+      var r = el.getBoundingClientRect();
+      tip.style.left = "0px"; tip.style.top = "0px"; tip.hidden = false;
+      var w = tip.offsetWidth, h = tip.offsetHeight, vw = document.documentElement.clientWidth;
+      var x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), vw - w - 12);
+      var y = r.top - h - 10;
+      if (y < 70) y = r.bottom + 10;
+      tip.style.left = x + "px"; tip.style.top = (y + window.scrollY) + "px";
+    }
+    function show(el) {
+      if (current && current !== el) current.setAttribute("aria-expanded", "false");
+      current = el; tip.textContent = el.getAttribute("data-def");
+      el.setAttribute("aria-describedby", "term-tip"); el.setAttribute("aria-expanded", "true");
+      place(el);
+    }
+    function hide() {
+      if (current) { current.setAttribute("aria-expanded", "false"); current.removeAttribute("aria-describedby"); }
+      current = null; tip.hidden = true;
+    }
+    terms.forEach(function (el) {
+      el.setAttribute("aria-expanded", "false");
+      el.addEventListener("click", function (e) { e.stopPropagation(); current === el ? hide() : show(el); });
+      el.addEventListener("mouseenter", function () { if (matchMedia("(hover: hover)").matches) show(el); });
+      el.addEventListener("mouseleave", function () { if (matchMedia("(hover: hover)").matches) hide(); });
+      el.addEventListener("focus", function () { show(el); });
+      el.addEventListener("blur", hide);
+    });
+    document.addEventListener("click", hide);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+    window.addEventListener("resize", hide);
+    window.addEventListener("scroll", function () { if (current) place(current); }, { passive: true });
+  }
+
   /* ---------- Compounding curve ---------- */
   // Builds an exponential path from (x0,y0) to (x1,y1). k controls how late it turns up.
   function expPath(x0, y0, x1, y1, k) {
@@ -314,6 +359,7 @@
     renderContent();
     drawCurves();
     initReveals();
+    initTerms();
 
     var resizeT;
     window.addEventListener("resize", function () {

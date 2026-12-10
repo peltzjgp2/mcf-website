@@ -1,6 +1,6 @@
 # Photo guide
 
-The site has 7 photo spots. Each one starts out empty and stays hidden
+The site has 10 photo spots. Each one starts out empty and stays hidden
 until you fill it in, so the site never looks broken.
 
 The site turns every photo black-and-white and tints it navy, so photos
@@ -30,6 +30,9 @@ Keep each file under about 600 KB. If one is bigger, run it through
 | `educationHeader` | Education page, top banner behind "Four disciplines." | **"university library"** or **"lecture hall"**. It's about learning, not trading. Avoid stock-photo laptops. | Wide |
 | `educationIR` | Education page, Investor Relations section, under the quote. | **"boardroom"**, **"conference call"** or **"press conference podium"**. It matches the management and earnings-call theme. | Wide |
 | `joinHeader` | Join page, top banner behind "Join our founding semester." | **"Ann Arbor"** or **"Michigan campus"** for a local feel, or **"Manhattan street crowd"** if you'd rather keep the finance theme. Don't use any photo that shows the Block M or U-M logos. | Wide |
+| `homeResearch` | Home, photo on the "Research" card. For now it reuses the ticker photo. | **"analyst desk"**, **"financial newspaper"** or **"annual report"**: something about digging into a company. | Wide (16:9) |
+| `homeEducation` | Home, photo on the "Education" card. For now it reuses the lecture hall. | **"students studying"** or **"whiteboard discussion"**. | Wide (16:9) |
+| `homeCta` | Home, behind the "Join our founding semester" band at the bottom. For now it reuses the Ann Arbor photo. | Another **Ann Arbor** or **Michigan campus** shot (no Block M). | Wide |
 
 The Team page has no photo spot on purpose. Headshots will fill it later.
 

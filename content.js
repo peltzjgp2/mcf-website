@@ -46,7 +46,10 @@ window.MCF = {
     approachLongTerm:"assets/photos/wall-street.jpg",   // Approach page, beside "We look past short-term noise"
     educationHeader: "assets/photos/lecture-hall.jpg",   // Education page, top banner
     educationIR:     "assets/photos/boardroom.jpg",   // Education page, Investor Relations section
-    joinHeader:      "assets/photos/ann-arbor.jpg"    // Join page, top banner
+    joinHeader:      "assets/photos/ann-arbor.jpg",   // Join page, top banner
+    homeResearch:    "assets/photos/tickers.jpg",     // Home, "Research" card (swap for a new photo anytime)
+    homeEducation:   "assets/photos/lecture-hall.jpg",// Home, "Education" card
+    homeCta:         "assets/photos/ann-arbor.jpg"    // Home, behind the "Join" band at the bottom
   },
 
   /* ---------------------------------------------------------------
@@ -54,10 +57,11 @@ window.MCF = {
      Only put real facts here.
      --------------------------------------------------------------- */
   stats: [
-    { value: "Winter 2027", label: "Founding semester" },
-    { value: "5–20 yr",     label: "Analysis horizon" },
-    { value: "5",           label: "Sector teams" },
-    { value: "4",           label: "Disciplines" }
+    // "link" is optional: it makes the number clickable.
+    { value: "Winter 2027", label: "Founding semester", link: "join.html" },
+    { value: "5–20 yr",     label: "How far ahead we look", link: "approach.html#why-title" },
+    { value: "5",           label: "Sector teams", link: "approach.html#sectors-title" },
+    { value: "4",           label: "Subjects we teach", link: "education.html#disc-title" }
   ],
 
   /* ---------------------------------------------------------------
