@@ -990,7 +990,8 @@ html { scroll-behavior: smooth; }
 .cta__photo img { height: 100%; }
 
 /* Education: the IR cell is a link down to the IR section */
-a.matrix__cell { text-decoration: none; color: inherit; transition: background-color .3s var(--ease); }
+a.matrix__cell { text-decoration: none; transition: background-color .3s var(--ease); }
+a.matrix__cell--ir { color: var(--paper); }
 a.matrix__cell--ir:hover { background: #0e1a4f; }
 .matrix__more { margin-top: 1.5rem; color: var(--gold) !important; padding-bottom: 0 !important; margin-bottom: 0 !important; }
 
