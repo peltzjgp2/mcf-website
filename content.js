@@ -40,13 +40,13 @@ window.MCF = {
      Tip: landscape photos, about 2400 px wide, under 600 KB each.
      --------------------------------------------------------------- */
   photos: {
-    homeHero:        "",   // Home, behind the big headline
-    homeBand:        "",   // Home, full-width photo between About and Philosophy
-    approachHeader:  "",   // Approach page, top banner
-    approachLongTerm:"",   // Approach page, beside "We look past short-term noise"
-    educationHeader: "",   // Education page, top banner
-    educationIR:     "",   // Education page, Investor Relations section
-    joinHeader:      ""    // Join page, top banner
+    homeHero:        "assets/photos/skyline.jpg",   // Home, behind the big headline
+    homeBand:        "assets/photos/nyse.jpg",   // Home, full-width photo between About and Philosophy
+    approachHeader:  "assets/photos/tickers.jpg",   // Approach page, top banner
+    approachLongTerm:"assets/photos/wall-street.jpg",   // Approach page, beside "We look past short-term noise"
+    educationHeader: "assets/photos/lecture-hall.jpg",   // Education page, top banner
+    educationIR:     "assets/photos/boardroom.jpg",   // Education page, Investor Relations section
+    joinHeader:      "assets/photos/ann-arbor.jpg"    // Join page, top banner
   },
 
   /* ---------------------------------------------------------------

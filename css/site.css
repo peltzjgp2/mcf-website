@@ -933,3 +933,6 @@ body.menu-open { overflow: hidden; }
 }
 [id] { scroll-margin-top: 90px; }
 html { scroll-behavior: smooth; }
+/* Photo layers sit behind the text, not in the page flow */
+.hero__photo.photo, .page-head__photo.photo, .band__photo.photo { position: absolute; inset: 0; z-index: 0; }
+.hero__photo.photo img, .page-head__photo.photo img { height: 100%; }
