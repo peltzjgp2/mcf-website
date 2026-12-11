@@ -13,7 +13,7 @@ shapes and good contrast work best. Busy, colorful photos work worst.
 2. Rename it to something short with no spaces, like `skyline.jpg`.
 3. On GitHub, open the `assets/photos` folder, click **Add file → Upload files**, and upload it.
 4. Open `content.js`, find `photos:`, and type the path between the quotes:
-   `homeHero: "assets/photos/skyline.jpg",`
+   `homeHero: "assets/photos/detroit-night.jpg",`
 5. Commit. The site updates in about a minute.
 
 Keep each file under about 600 KB. If one is bigger, run it through
@@ -23,7 +23,7 @@ Keep each file under about 600 KB. If one is bigger, run it through
 
 | Spot in `content.js` | Where it shows | What to search on Unsplash | Shape |
 |---|---|---|---|
-| `homeHero` | Home page, behind the big headline. It's the first thing people see. | **"lower Manhattan skyline dusk"** or **"financial district skyline"**. Pick a wide skyline with plenty of sky or dark area at the top, so the headline stays readable. | Wide (landscape) |
+| `homeHero` | Home page, full width behind the club name. It's the first thing people see. Currently the Detroit skyline at night. | Pick a wide photo with a calm middle, because the club name sits across the center. Avoid the New York skyline (most clubs use it) and anything with a big ad or logo. The photo is shown slightly lightened toward navy; the crop favors the upper part of the photo. | Wide (landscape) |
 | `homeBand` | Home page, a full-width strip between About and Philosophy, captioned "Owners, not traders". | **"New York Stock Exchange facade"**. The columns and flag on Broad Street fit the long-term, institutional feel. | Very wide (panorama works) |
 | `approachHeader` | Approach page, top banner behind "Why long-term." | **"stock ticker board"** or **"market data screen"**. It matches the "past the short-term noise" message. Close-up, blurry tickers are ideal. | Wide |
 | `approachLongTerm` | Approach page, beside "We look past short-term noise." | **"Wall Street sign"** or **"Wall Street street view"**. Something calm and still. | Tall (portrait) |

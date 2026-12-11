@@ -40,7 +40,7 @@ window.MCF = {
      Tip: landscape photos, about 2400 px wide, under 600 KB each.
      --------------------------------------------------------------- */
   photos: {
-    homeHero:        "assets/photos/skyline.jpg",   // Home, behind the big headline
+    homeHero:        "assets/photos/detroit-night.jpg",   // Home, behind the club name
     homeBand:        "assets/photos/nyse.jpg",   // Home, full-width photo between About and Philosophy
     approachHeader:  "assets/photos/tickers.jpg",   // Approach page, top banner
     approachLongTerm:"assets/photos/wall-street.jpg",   // Approach page, beside "We look past short-term noise"
