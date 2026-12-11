@@ -1012,7 +1012,7 @@ a.matrix__cell--ir:hover { background: #0e1a4f; }
 /* Join: social links */
 .socials { display: flex; flex-direction: column; gap: .75rem; margin-top: 2rem; }
 .social {
-  display: grid; grid-template-columns: 6.5rem 1fr auto; align-items: baseline; gap: 1rem;
+  display: grid; grid-template-columns: 8rem 1fr auto; align-items: center; gap: 1rem;
   padding: .9rem 1rem; border: 1px solid var(--rule-ink); text-decoration: none; color: var(--paper);
   transition: border-color .3s var(--ease), background-color .3s var(--ease);
 }
@@ -1075,3 +1075,22 @@ a.matrix__cell--ir:hover { background: #0e1a4f; }
   .hero__pillars .sep { display: none; }
   .hero__pillars > span:not(.sep) { display: block; margin: .15rem 0; }
 }
+
+/* Social icons: Instagram, LinkedIn, email (built in js/site.js) */
+.sicons { display: flex; align-items: center; gap: .6rem; }
+.sicon {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.28); color: var(--paper); text-decoration: none;
+  transition: color .25s var(--ease), border-color .25s var(--ease), background-color .25s var(--ease);
+}
+.sicon svg { width: 18px; height: 18px; display: block; }
+.sicon:hover, .sicon:focus-visible { color: var(--ink); background: var(--gold); border-color: var(--gold); }
+.sicons--nav { gap: .35rem; }
+.sicons--nav .sicon { width: 34px; height: 34px; border-color: transparent; color: rgba(255,255,255,.8); }
+.sicons--nav .sicon svg { width: 17px; height: 17px; }
+.sicons--footer { margin-top: 1.75rem; }
+.mobile-menu .mm-foot .sicons { margin-top: 1.25rem; }
+.mobile-menu .mm-foot .sicons a { display: inline-grid; margin-top: 0; }
+.social .label { display: inline-flex; align-items: center; gap: .6rem; }
+.social .sicon-inline { display: inline-grid; place-items: center; width: 1.25rem; color: var(--gold); }
+.social .sicon-inline svg { width: 18px; height: 18px; }

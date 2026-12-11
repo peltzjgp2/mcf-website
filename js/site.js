@@ -28,6 +28,20 @@
   }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
+  /* ---------- Social icons (Instagram, LinkedIn, email) ---------- */
+  var ICONS = {
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
+    email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></svg>'
+  };
+  function socialIcons(extra) {
+    var items = [];
+    if (L.instagram) items.push('<a class="sicon" href="' + esc(L.instagram) + '" target="_blank" rel="noopener" aria-label="MCF on Instagram" title="Instagram">' + ICONS.instagram + "</a>");
+    if (L.linkedin) items.push('<a class="sicon" href="' + esc(L.linkedin) + '" target="_blank" rel="noopener" aria-label="MCF on LinkedIn" title="LinkedIn">' + ICONS.linkedin + "</a>");
+    if (L.email) items.push('<a class="sicon" href="mailto:' + esc(L.email) + '" aria-label="Email MCF" title="Email ' + esc(L.email) + '">' + ICONS.email + "</a>");
+    return '<div class="sicons' + (extra ? " " + extra : "") + '">' + items.join("") + "</div>";
+  }
+
   /* ---------- Header + mobile menu ---------- */
   function buildHeader() {
     var mount = document.querySelector("[data-site-header]");
@@ -47,6 +61,7 @@
           '<img src="assets/mcf-logo-on-dark.png" width="720" height="424" alt="MCF">' +
         "</a>" +
         '<nav class="nav" aria-label="Main">' + links +
+          socialIcons("sicons--nav") +
           '<a class="btn btn--gold" href="join.html"' + (page === "join" ? ' aria-current="page"' : "") + ">Join</a>" +
         "</nav>" +
         '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">' +
@@ -64,6 +79,7 @@
       '<div class="mm-foot label">' +
         '<a href="mailto:' + esc(L.email) + '">' + esc(L.email) + "</a>" +
         '<a href="' + esc(L.instagram) + '" target="_blank" rel="noopener">Instagram ' + esc(L.instagramHandle) + "</a>" +
+        socialIcons() +
       "</div>";
     mount.insertAdjacentElement("afterend", menu);
 
@@ -106,6 +122,7 @@
           '<div class="footer__brand">' +
             '<img src="assets/mcf-logo-on-dark.png" width="720" height="424" alt="Michigan Compounding Fund logo" loading="lazy">' +
             "<p>A long-term investing club at the University of Michigan.</p>" +
+            socialIcons("sicons--footer") +
           "</div>" +
           '<div class="footer__col"><span class="label">Site</span><ul>' +
             NAV.map(function (n) { return '<li><a href="' + n.href + '">' + n.label + "</a></li>"; }).join("") +
@@ -356,6 +373,12 @@
   function boot() {
     buildHeader();
     buildFooter();
+    // Join page: put the matching icon in each contact card
+    document.querySelectorAll(".social[data-link]").forEach(function (a) {
+      var ic = ICONS[a.getAttribute("data-link")];
+      var lab = a.querySelector(".label");
+      if (ic && lab) lab.insertAdjacentHTML("afterbegin", '<span class="sicon-inline">' + ic + "</span>");
+    });
     renderContent();
     drawCurves();
     initReveals();
