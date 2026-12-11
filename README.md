@@ -81,7 +81,7 @@ assets/          Logos, favicon, social-share image, team photos
 
 ### Design reference
 - **Colors:** Ink `#0a1238` · Paper `#f3f0e8` · Gold `#e9b92f` (used sparingly) · Slate `#2c4a86`
-- **Fonts:** Libre Caslon Text for headlines and numbers, Libre Franklin for body text, labels, buttons and the big club name on the Home page (both free from Google Fonts)
+- **Fonts:** IBM Plex Sans for everything (light weight for big headings), free from Google Fonts. Backgrounds are white and light gray with navy sections, like bank websites.
 - **Logos:** `assets/mcf-logo-on-dark.png` (gold, for dark backgrounds) and `assets/mcf-logo-on-light.png` (navy, for light backgrounds)
 
 ---
