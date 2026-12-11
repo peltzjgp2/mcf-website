@@ -87,7 +87,9 @@ assets/          Logos, favicon, social-share image, team photos
 ---
 
 ## Live site
-<https://peltzjgp2.github.io/mcf-website/>
+<https://michigancompoundingfund.pages.dev/> (main link, hosted on Cloudflare Pages)
+
+Also still served at <https://peltzjgp2.github.io/mcf-website/>. Both update automatically when you push.
 
 If the site ever moves to a new address (for example the club's organization or a custom domain), update the link-preview image tags (`og:image` in each page's `<head>`) to the new full address. Instagram, iMessage and LinkedIn need the full address to show the preview image.
 
