@@ -38,7 +38,8 @@
     var items = [];
     if (L.instagram) items.push('<a class="sicon" href="' + esc(L.instagram) + '" target="_blank" rel="noopener" aria-label="MCF on Instagram" title="Instagram">' + ICONS.instagram + "</a>");
     if (L.linkedin) items.push('<a class="sicon" href="' + esc(L.linkedin) + '" target="_blank" rel="noopener" aria-label="MCF on LinkedIn" title="LinkedIn">' + ICONS.linkedin + "</a>");
-    if (L.email) items.push('<a class="sicon" href="mailto:' + esc(L.email) + '" aria-label="Email MCF" title="Email ' + esc(L.email) + '">' + ICONS.email + "</a>");
+    // Opens a new Gmail draft addressed to the club, in a new tab
+    if (L.email) items.push('<a class="sicon" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=' + encodeURIComponent(L.email) + '" target="_blank" rel="noopener" aria-label="Email MCF in Gmail" title="Email ' + esc(L.email) + '">' + ICONS.email + "</a>");
     return '<div class="sicons' + (extra ? " " + extra : "") + '">' + items.join("") + "</div>";
   }
 
