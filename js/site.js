@@ -326,7 +326,7 @@
     structure: function (el) {
       var s = C.sectors || [];
       el.innerHTML =
-        '<div class="org__top" data-reveal><span class="label">Executive Board</span></div>' +
+        '<div class="org__top" data-reveal><span class="label">Founding Board</span></div>' +
         '<div class="org__stem" aria-hidden="true"></div>' +
         '<ol class="org__row" role="list" style="--n:' + s.length + '">' + s.map(function (x, i) {
           return '<li class="org__col" data-reveal style="--i:' + i + '">' +
