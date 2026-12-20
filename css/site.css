@@ -1094,3 +1094,18 @@ a.matrix__cell--ir:hover { background: #0e1a4f; }
 .social .label { display: inline-flex; align-items: center; gap: .6rem; }
 .social .sicon-inline { display: inline-grid; place-items: center; width: 1.25rem; color: var(--gold); }
 .social .sicon-inline svg { width: 18px; height: 18px; }
+
+/* Three-card version of .gets, on a white background (Education: Judging management) */
+.gets--3 { grid-template-columns: repeat(3, minmax(0,1fr)); border-top-color: var(--rule); }
+.gets--3 > div + div { border-left-color: var(--rule); }
+.gets--3 .label { color: var(--slate); }
+.gets--3 p { color: var(--muted); }
+.gets--3 + p { color: var(--muted); margin-top: 2.5rem; }
+@media (max-width: 900px) {
+  .gets--3 { grid-template-columns: 1fr; }
+  .gets--3 > div, .gets--3 > div + div, .gets--3 > div:nth-child(3) { border-left: 0; padding: 1.5rem 0; margin-top: 0; }
+  .gets--3 > div + div, .gets--3 > div:nth-child(3) { border-top: 1px solid var(--rule); }
+}
+
+/* Education: "Starter reading" gets its own full-width row under the three short items */
+.also li:nth-child(4) { grid-column: 1 / -1; border-top: 1px solid var(--rule); font-size: var(--fs-lead); line-height: 1.3; }
