@@ -43,7 +43,8 @@ window.MCF = {
     homeHero:        "assets/photos/detroit-night.jpg",   // Home, behind the club name
     homeBand:        "assets/photos/nyse.jpg",   // Home, full-width photo between About and Philosophy
     approachHeader:  "assets/photos/tickers.jpg",   // Approach page, top banner
-    approachLongTerm:"assets/photos/wall-street.jpg",   // Approach page, beside "We look past short-term noise"
+    buffett:         "assets/photos/buffett.jpg",     // Approach page, beside "We don't sell on emotion"
+    munger:          "assets/photos/munger.jpg",      // Education page, beside the Charlie Munger quote
     educationHeader: "assets/photos/lecture-hall.jpg",   // Education page, top banner
     educationIR:     "assets/photos/boardroom.jpg",   // Education page, Investor Relations section
     joinHeader:      "assets/photos/ann-arbor.jpg",   // Join page, top banner
@@ -53,16 +54,45 @@ window.MCF = {
   },
 
   /* ---------------------------------------------------------------
-     FOUNDING STATS: the row of numbers on the Home page
-     Only put real facts here.
+     FACT SHEET: the short list of facts on the Home page
+     Only put real facts here. "link" is optional: it makes the row clickable.
      --------------------------------------------------------------- */
   stats: [
-    // "link" is optional: it makes the number clickable.
-    { value: "Winter 2027", label: "Founding semester", link: "join.html" },
-    { value: "5–20 yr",     label: "How far ahead we look", link: "approach.html#why-title" },
-    { value: "5",           label: "Sector teams", link: "approach.html#sectors-title" },
-    { value: "4",           label: "Subjects we teach", link: "education.html#disc-title" }
+    { label: "First semester", value: "Winter 2027", link: "join.html" },
+    { label: "Time horizon",   value: "At least 5 years, usually 10–20", link: "approach.html#why-title" },
+    { label: "Sector teams",   value: "Technology, healthcare, financials, industrials, consumer", link: "approach.html#sectors-title" },
+    { label: "What we teach",  value: "Finance and accounting, strategy, entrepreneurship, investor relations", link: "education.html#disc-title" }
   ],
+
+  /* ---------------------------------------------------------------
+     MARKET HISTORY: the "Holding through downturns" chart (Approach page)
+     Yearly S&P 500 returns in percent, dividends included, from
+     Aswath Damodaran, NYU Stern:
+     https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html
+     Every number in the chart is worked out from this list.
+     Each January, add the newest year's return to the end of the list.
+     --------------------------------------------------------------- */
+  market: {
+    firstYear: 1928,
+    returns: [
+      43.81, -8.30, -25.12, -43.84, -8.64, 49.98, -1.19, 46.74, 31.94, -35.34, 29.28, -1.10,
+      -10.67, -12.77, 19.17, 25.06, 19.03, 35.82, -8.43, 5.20, 5.70, 18.30,
+      30.81, 23.68, 18.15, -1.21, 52.56, 32.60, 7.44, -10.46, 43.72, 12.06,
+      0.34, 26.64, -8.81, 22.61, 16.42, 12.40, -9.97, 23.80, 10.81, -8.24,
+      3.56, 14.22, 18.76, -14.31, -25.90, 37.00, 23.83, -6.98, 6.51, 18.52,
+      31.74, -4.70, 20.42, 22.34, 6.15, 31.24, 18.49, 5.81, 16.54, 31.48,
+      -3.06, 30.23, 7.49, 9.97, 1.33, 37.20, 22.68, 33.10, 28.34, 20.89,
+      -9.03, -11.85, -21.97, 28.36, 10.74, 4.83, 15.61, 5.48, -36.55, 25.94,
+      14.82, 2.10, 15.89, 32.15, 13.52, 1.38, 11.77, 21.61, -4.23, 31.21,
+      18.02, 28.47, -18.04, 26.06, 24.88, 17.78
+    ],
+    downturns: [
+      { year: 2008, name: "Housing crash" },
+      { year: 2000, name: "Dot-com crash" },
+      { year: 1973, name: "Oil crisis" },
+      { year: 1929, name: "Great Depression" }
+    ]
+  },
 
   /* ---------------------------------------------------------------
      FOUNDING BOARD: shown on the Team page
@@ -103,7 +133,7 @@ window.MCF = {
   timelineTitle: "Winter 2027",
   timeline: [
     { month: "January",  label: "Recruiting" },
-    { month: "February", label: "Analyst selection and sector teams" },
+    { month: "February", label: "Analyst class selection and sector teams" },
     { month: "March",    label: "Research and modeling" },
     { month: "April",    label: "Pitches and voting" }
   ]

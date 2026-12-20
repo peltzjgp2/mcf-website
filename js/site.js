@@ -147,17 +147,150 @@
     return String(name || "").trim().split(/\s+/).map(function (p) { return p.charAt(0); }).slice(0, 2).join("").toUpperCase();
   }
 
+  /* ---------- Holding through downturns (numbers: "market" in content.js) ---------- */
+  function growth(m, year, n) {            // what $1 becomes after n full years
+    var v = 1, at = year - m.firstYear;
+    for (var k = 0; k < n; k++) v *= 1 + m.returns[at + k] / 100;
+    return v;
+  }
+  function usd(v) { return "$" + Math.round(v).toLocaleString("en-US"); }
+  function change(v) {
+    var p = Math.round((v / 1000 - 1) * 100);
+    return p === 0 ? "about even" : (p > 0 ? "up " : "down ") + Math.abs(p).toLocaleString("en-US") + "%";
+  }
+  function years(n) { return n + (n === 1 ? " year" : " years"); }
+
+  function buildHolding(el, m) {
+    var last = m.firstYear + m.returns.length - 1;
+    var sets = m.downturns.map(function (d) {
+      var n = Math.min(20, last - d.year + 1), pts = [];
+      for (var k = 0; k <= n; k++) pts.push(1000 * growth(m, d.year, k));
+      return { year: d.year, name: d.name, n: n, pts: pts };
+    });
+    var marks = [1, 5, 10, 20];
+    el.innerHTML =
+      '<div class="hold__tabs" role="group" aria-label="Choose a downturn">' + sets.map(function (s, i) {
+        return '<button type="button" class="hold__tab" aria-pressed="' + (i === 0) + '"><span class="label">' + s.year + "</span>" + esc(s.name) + "</button>";
+      }).join("") + "</div>" +
+      '<dl class="hold__reads" aria-live="polite"></dl>' +
+      '<div class="hold__plot" tabindex="0" role="img"><svg aria-hidden="true"></svg><div class="hold__tip" hidden></div></div>' +
+      '<details class="hold__table"><summary>See the numbers as a table</summary><div><table><thead><tr><th scope="col">$1,000 invested at the start of</th>' +
+      marks.map(function (y) { return '<th scope="col">After ' + years(y) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      sets.map(function (s) {
+        return '<tr><th scope="row">' + s.year + " · " + esc(s.name) + "</th>" + marks.map(function (y) {
+          return "<td>" + (y <= s.n ? usd(s.pts[y]) : usd(s.pts[s.n]) + " after " + s.n) + "</td>";
+        }).join("") + "</tr>";
+      }).join("") + "</tbody></table></div></details>";
+    var tabs = el.querySelectorAll(".hold__tab"), reads = el.querySelector(".hold__reads");
+    var plot = el.querySelector(".hold__plot"), svg = plot.querySelector("svg"), tip = plot.querySelector(".hold__tip");
+    var cur = sets[0], geo, at = -1;
+
+    function draw() {
+      var W = plot.clientWidth, H = W < 600 ? 280 : 380;
+      if (!W) return;
+      var l = W < 600 ? 56 : 64, r = 16, t = 34, b = 34;
+      var max = Math.max.apply(null, cur.pts) * 1.04;
+      var step = [500, 1000, 2000, 2500, 5000].filter(function (s) { return max / s <= 5; })[0] || 5000;
+      var top = Math.ceil(max / step) * step;
+      var x = function (k) { return l + k / 20 * (W - l - r); };
+      var y = function (v) { return t + (1 - v / top) * (H - t - b); };
+      var path = function (a, z) {
+        var s = "";
+        for (var k = a; k <= z; k++) s += (k === a ? "M" : "L") + x(k).toFixed(1) + " " + y(cur.pts[k]).toFixed(1);
+        return s;
+      };
+      var out = "";
+      for (var v = 0; v <= top; v += step) {
+        out += '<line class="hg" x1="' + l + '" x2="' + (W - r) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>' +
+          '<text x="' + (l - 10) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + usd(v) + "</text>";
+      }
+      [0, 5, 10, 15, 20].forEach(function (k) {
+        out += '<text x="' + x(k) + '" y="' + (H - 8) + '" text-anchor="' + (k === 0 ? "start" : k === 20 ? "end" : "middle") + '">' +
+          (k === 0 ? (W < 600 ? cur.year : "Start of " + cur.year) : k + (W < 600 ? " yr" : " years")) + "</text>";
+      });
+      out += '<line class="hdiv" x1="' + x(5) + '" x2="' + x(5) + '" y1="' + (t - 22) + '" y2="' + (H - b) + '"/>' +
+        '<text class="hz" x="' + (x(5) - 10) + '" y="' + (t - 12) + '" text-anchor="end">Years 1–5</text>' +
+        '<text class="hz" x="' + (x(5) + 10) + '" y="' + (t - 12) + '">Years 5–20</text>' +
+        '<line class="hbase" x1="' + l + '" x2="' + (W - r) + '" y1="' + y(1000) + '" y2="' + y(1000) + '"/>' +
+        '<text x="' + (W - r) + '" y="' + (y(1000) - 7) + '" text-anchor="end">$1,000 invested</text>' +
+        '<path class="hl hl--short" d="' + path(0, Math.min(5, cur.n)) + '"/>' +
+        (cur.n > 5 ? '<path class="hl hl--long" d="' + path(5, cur.n) + '"/>' : "") +
+        '<circle class="hend" r="5" cx="' + x(cur.n) + '" cy="' + y(cur.pts[cur.n]) + '"/>' +
+        '<g class="hcur" visibility="hidden"><line y1="' + t + '" y2="' + (H - b) + '"/><circle r="5"/></g>';
+      svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = out;
+      geo = { x: x, y: y, l: l, r: r, W: W };
+      hide();
+    }
+    function point(k) {
+      at = Math.max(0, Math.min(cur.n, k));
+      var g = svg.querySelector(".hcur"), px = geo.x(at), py = geo.y(cur.pts[at]);
+      g.setAttribute("visibility", "visible");
+      g.firstChild.setAttribute("x1", px); g.firstChild.setAttribute("x2", px);
+      g.lastChild.setAttribute("cx", px); g.lastChild.setAttribute("cy", py);
+      tip.innerHTML = "<strong>" + usd(cur.pts[at]) + "</strong><span>" + (at === 0 ? "Start of " + cur.year : "After " + years(at) + ", end of " + (cur.year + at - 1)) + "</span>";
+      tip.hidden = false;
+      var w = tip.offsetWidth, h = tip.offsetHeight;
+      tip.style.left = Math.max(0, Math.min(geo.W - w, px - w / 2)) + "px";
+      tip.style.top = (py - h - 14 < 0 ? py + 14 : py - h - 14) + "px";
+    }
+    function hide() { at = -1; tip.hidden = true; var g = svg.querySelector(".hcur"); if (g) g.setAttribute("visibility", "hidden"); }
+    function pick(i) {
+      cur = sets[i];
+      tabs.forEach(function (b, j) { b.setAttribute("aria-pressed", String(i === j)); });
+      var ys = marks.filter(function (k) { return k <= cur.n; });
+      if (cur.n < 20) ys.push(cur.n);
+      reads.innerHTML = ys.map(function (k) {
+        return '<div class="' + (k > 5 ? "is-long" : "") + '"><dt class="label">After ' + years(k) + "</dt><dd>" + usd(cur.pts[k]) + "<span>" + change(cur.pts[k]) + "</span></dd></div>";
+      }).join("");
+      plot.setAttribute("aria-label", "Line chart. $1,000 invested in the S&P 500 at the start of " + cur.year + ": " +
+        ys.map(function (k) { return usd(cur.pts[k]) + " after " + years(k); }).join(", ") + ". Use the arrow keys to move year by year.");
+      draw();
+    }
+    tabs.forEach(function (b, i) { b.addEventListener("click", function () { pick(i); }); });
+    function move(e) {
+      var px = e.clientX - plot.getBoundingClientRect().left;
+      point(Math.round((px - geo.l) / (geo.W - geo.l - geo.r) * 20));
+    }
+    plot.addEventListener("pointermove", move);
+    plot.addEventListener("pointerdown", move);
+    plot.addEventListener("pointerleave", hide);
+    plot.addEventListener("blur", hide);
+    plot.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") point(at + 1);
+      else if (e.key === "ArrowLeft") point(at < 0 ? cur.n : at - 1);
+      else if (e.key === "Escape") return hide();
+      else return;
+      e.preventDefault();
+    });
+    pick(0);
+    var width = plot.clientWidth;
+    window.addEventListener("resize", function () { if (plot.clientWidth !== width) { width = plot.clientWidth; draw(); } });
+  }
+
+  function buildOdds(el, m) {
+    var last = m.firstYear + m.returns.length - 1;
+    el.innerHTML = [1, 3, 5, 10, 15, 20].map(function (n) {
+      var up = 0, all = 0;
+      for (var y = m.firstYear; y + n - 1 <= last; y++) { all++; if (growth(m, y, n) > 1) up++; }
+      var p = up / all * 100;
+      return '<li class="odds__row' + (n > 5 ? " is-long" : "") + '"><span class="odds__n">' + years(n) + '</span><span class="odds__track" aria-hidden="true"><span style="width:' + p.toFixed(1) + '%"></span></span>' +
+        '<span class="odds__p">' + Math.round(p) + '%</span><span class="odds__c">' + up + " of " + all + " periods</span></li>";
+    }).join("");
+  }
+
   var renderers = {
     stats: function (el) {
       el.innerHTML = (C.stats || []).map(function (s, i) {
         var tag = s.link ? 'a href="' + esc(s.link) + '"' : "div";
-        var end = s.link ? "a" : "div";
-        return "<" + tag + ' class="stat' + (s.link ? " stat--link" : "") + '" data-reveal style="--i:' + i + '">' +
-          '<span class="stat__idx label">' + pad2(i + 1) + (s.link ? ' <span class="stat__go" aria-hidden="true">→</span>' : "") + "</span>" +
-          '<div class="stat__value">' + esc(s.value) + "</div>" +
-          '<div class="stat__label label">' + esc(s.label) + "</div></" + end + ">";
+        return "<" + tag + ' class="fact" data-reveal style="--i:' + i + '">' +
+          '<span class="fact__label label">' + esc(s.label) + "</span>" +
+          '<span class="fact__value">' + esc(s.value) + "</span>" +
+          (s.link ? '<span class="fact__go" aria-hidden="true">→</span>' : "") +
+          "</" + (s.link ? "a" : "div") + ">";
       }).join("");
     },
+    holding: function (el) { if (C.market) buildHolding(el, C.market); },
+    odds: function (el) { if (C.market) buildOdds(el, C.market); },
     timeline: function (el) {
       el.innerHTML = (C.timeline || []).map(function (t, i) {
         return '<li data-reveal style="--i:' + i + '"><div class="t-month label">' + esc(t.month) + "</div>" +
@@ -193,18 +326,17 @@
     structure: function (el) {
       var s = C.sectors || [];
       el.innerHTML =
-        '<div class="org__top" data-reveal><span class="label">Founding Board</span></div>' +
+        '<div class="org__top" data-reveal><span class="label">Executive Board</span></div>' +
         '<div class="org__stem" aria-hidden="true"></div>' +
         '<ol class="org__row" role="list" style="--n:' + s.length + '">' + s.map(function (x, i) {
           return '<li class="org__col" data-reveal style="--i:' + i + '">' +
             '<span class="org__num label">' + pad2(i + 1) + "</span>" +
             '<span class="org__name">' + esc(x.name) + "</span>" +
             '<span class="org__role label">' + (x.head ? "Head · " + esc(x.head) : "Sector head") + "</span>" +
-            '<span class="org__role label">Analysts</span>' +
-            '<span class="org__role org__role--ir label">IR members</span></li>';
+            '<span class="org__role label">Analysts</span></li>';
         }).join("") + "</ol>" +
         '<div class="org__merge" aria-hidden="true"></div>' +
-        '<div class="org__bottom" data-reveal><span class="label">Analysts vote</span><strong>Model portfolio</strong></div>';
+        '<div class="org__bottom" data-reveal><span class="label">Analyst class votes</span><strong>Model portfolio</strong></div>';
     },
     // Join: calendar-style semester view
     calendar: function (el) {
