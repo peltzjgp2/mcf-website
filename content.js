@@ -59,7 +59,7 @@ window.MCF = {
      --------------------------------------------------------------- */
   stats: [
     { label: "First semester", value: "Winter 2027", link: "join.html" },
-    { label: "Time horizon",   value: "At least 5 years, usually 10–20", link: "approach.html#why-title" },
+    { label: "Time horizon",   value: "5–20 years", link: "approach.html#why-title" },
     { label: "Sector teams",   value: "Technology, healthcare, financials, industrials, consumer", link: "approach.html#sectors-title" },
     { label: "What we teach",  value: "Finance and accounting, strategy, entrepreneurship, investor relations", link: "education.html#disc-title" }
   ],
